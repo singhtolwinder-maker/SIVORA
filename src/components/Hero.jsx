@@ -45,13 +45,13 @@ export function Hero() {
           height="752"
           fetchPriority="high"
           decoding="async"
-          className="size-full object-cover object-center brightness-[1.22] contrast-[1.03] saturate-[1.05]"
+          className="size-full object-cover object-center brightness-[1.34] contrast-[1.03] saturate-[1.06]"
         />
       </motion.div>
 
       {/* Light shaping */}
-      <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-ink via-ink/70 to-ink/10" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-t from-ink via-ink/10 to-ink/60" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-ink via-ink/75 to-ink/45" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-t from-ink via-ink/5 to-ink/30" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(60%_60%_at_18%_50%,rgba(17,17,15,0.72),transparent_72%)]" aria-hidden="true" />
       <div className="grain pointer-events-none absolute inset-0 z-0 opacity-[0.05]" aria-hidden="true" />
 
@@ -145,7 +145,7 @@ export function Hero() {
             transition={{ duration: 1, delay: 1, ease: EASE }}
             className="w-full lg:justify-self-end"
           >
-            <div className="relative max-w-sm border border-line bg-ink/80 p-6 shadow-[0_40px_90px_-50px_rgba(0,0,0,0.95)] backdrop-blur-md sm:p-7 lg:ml-auto">
+            <div className="relative max-w-sm border border-gold/25 bg-ink/95 p-6 shadow-[0_40px_90px_-30px_rgba(0,0,0,1)] backdrop-blur-md sm:p-7 lg:ml-auto">
               <span className="pointer-events-none absolute left-0 top-0 h-8 w-px bg-gold/60" aria-hidden="true" />
               <span className="pointer-events-none absolute left-0 top-0 h-px w-8 bg-gold/60" aria-hidden="true" />
               <span className="pointer-events-none absolute bottom-0 right-0 h-8 w-px bg-gold/60" aria-hidden="true" />
@@ -172,7 +172,7 @@ export function Hero() {
                 ))}
               </dl>
 
-              <p className="mt-5 text-[11px] leading-relaxed text-sand/65">
+              <p className="mt-5 text-[11px] leading-relaxed text-sand/75">
                 Walk-ins welcome at the bar. Smart casual. Kitchen closes thirty minutes before the
                 room.
               </p>

@@ -50,7 +50,7 @@ export function Footer() {
             <h2 className="mt-4 max-w-lg font-serif text-3xl font-light leading-tight text-cream sm:text-[2.7rem]">
               Join us for dinner
               <br />
-              <span className="italic text-gold-light">tonight.</span>
+              tonight.
             </h2>
           </div>
           <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
@@ -156,7 +156,7 @@ export function Footer() {
               {hours.map((row) => (
                 <li key={row.day} className="flex flex-col gap-0.5">
                   <span className="text-cream/80">{row.day}</span>
-                  <span className={`text-[11px] ${row.time === "Closed" ? "text-gold/70" : "text-sand/55"}`}>
+                  <span className={`text-[11px] ${row.time === "Closed" ? "text-gold/80" : "text-sand/70"}`}>
                     {row.time}
                   </span>
                 </li>
@@ -200,7 +200,7 @@ export function Footer() {
             <h2 className="mt-4 font-serif text-2xl font-light leading-tight text-cream sm:text-3xl">
               Questions, private dining,
               <br />
-              <span className="italic text-gold-light">or just a hello.</span>
+              or just a hello.
             </h2>
             <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-sand/80">
               Send a note and our team will reply within one business day. For same-day tables,
@@ -221,7 +221,7 @@ export function Footer() {
           <ContactForm />
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-line/60 pt-6 text-[10px] text-sand/45 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-line/60 pt-6 text-[10px] text-sand/65 sm:flex-row">
           <p>© {new Date().getFullYear()} SAVORA. All rights reserved.</p>
           <div className="flex items-center gap-5">
             <a href="#home" className="transition-colors hover:text-cream">

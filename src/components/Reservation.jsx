@@ -141,7 +141,6 @@ export function Reservation() {
       className="relative scroll-mt-24 overflow-hidden border-t border-line/60 bg-coal py-20 lg:py-28"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute right-0 top-0 size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(198,164,106,0.1),transparent_65%)]" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
       </div>
 
@@ -159,7 +158,7 @@ export function Reservation() {
             >
               Your table,
               <br />
-              <span className="italic text-gold-light">waiting.</span>
+              waiting.
             </h2>
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-sand">
               We hold every table for fifteen minutes. For parties of seven or more, our team will
@@ -366,7 +365,7 @@ export function Reservation() {
                         className="field appearance-none bg-[length:14px] bg-[right_1rem_center] bg-no-repeat pr-10"
                         style={{
                           backgroundImage:
-                            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9A399' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\")",
+                            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B3ADA2' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\")",
                         }}
                       >
                         {partySizes.map((size) => (
@@ -417,7 +416,7 @@ export function Reservation() {
                         }`}
                         style={{
                           backgroundImage:
-                            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9A399' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\")",
+                            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B3ADA2' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\")",
                         }}
                       >
                         <option value="" className="bg-ink">
@@ -450,7 +449,7 @@ export function Reservation() {
                         className="field appearance-none bg-[length:14px] bg-[right_1rem_center] bg-no-repeat pr-10"
                         style={{
                           backgroundImage:
-                            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9A399' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\")",
+                            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B3ADA2' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\")",
                         }}
                       >
                         {occasions.map((occasion) => (

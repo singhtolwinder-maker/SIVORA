@@ -24,13 +24,12 @@ export function ChefSpecial() {
       className="relative scroll-mt-24 overflow-hidden border-t border-line/60 bg-coal py-20 lg:py-28"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute -left-32 top-1/4 size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(198,164,106,0.1),transparent_66%)]" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
       </div>
 
       <div className="section-shell relative grid gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:gap-20">
         {/* Portrait */}
-        <Reveal className="relative order-2 lg:order-1">
+        <Reveal className="relative order-2">
           <div className="relative overflow-hidden rounded-2xl border border-line">
             <ResponsiveImage
               src="/images/chef-pass.jpg"
@@ -68,7 +67,7 @@ export function ChefSpecial() {
         </Reveal>
 
         {/* Copy */}
-        <div className="order-1 lg:order-2">
+        <div className="order-1">
           <Reveal>
             <p className="eyebrow">
               <span className="gold-rule" aria-hidden="true" />
@@ -80,7 +79,7 @@ export function ChefSpecial() {
             >
               The Butcher&rsquo;s
               <br />
-              <span className="italic text-gold-light">Selection</span>
+              Selection
             </h2>
             <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-sand">
               Three courses written each morning around what the butcher and the market bring in.
@@ -98,7 +97,7 @@ export function ChefSpecial() {
                     <p className="font-serif text-lg text-cream transition-colors duration-300 group-hover:text-gold-light">
                       {course.name}
                     </p>
-                    <p className="mt-0.5 text-[12px] leading-relaxed text-sand/70">{course.copy}</p>
+                    <p className="mt-0.5 text-[12px] leading-relaxed text-sand/80">{course.copy}</p>
                   </div>
                 </li>
               ))}
@@ -114,7 +113,7 @@ export function ChefSpecial() {
                     per guest
                   </span>
                 </p>
-                <p className="mt-1.5 text-[11px] text-sand/60">Wine pairing $95 · eight seats nightly</p>
+                <p className="mt-1.5 text-[11px] text-sand/70">Wine pairing $95 · eight seats nightly</p>
               </div>
               <Magnetic>
                 <a href="#reserve" className="btn-gold">

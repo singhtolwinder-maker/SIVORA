@@ -63,7 +63,7 @@ function useActiveSection() {
 }
 
 const linkClass =
-  "group relative inline-flex items-center px-3.5 py-2 text-[12px] font-medium uppercase tracking-[0.16em] text-cream/65 transition-colors duration-300 hover:text-cream";
+  "group relative inline-flex items-center whitespace-nowrap px-3 py-2 text-[12px] font-medium uppercase tracking-[0.16em] text-cream/65 transition-colors duration-300 hover:text-cream";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -118,8 +118,9 @@ export function Navbar() {
             </span>
           </a>
 
-          {/* Desktop links */}
-          <div className="hidden items-center lg:flex">
+          {/* Desktop links: the full bar needs 1280px once labels stop wrapping,
+              so 1024–1279 uses the drawer instead of a squeezed header. */}
+          <div className="hidden items-center xl:flex">
             {navLinks.slice(0, 1).map((link) => (
               <a
                 key={link.href}
@@ -130,7 +131,7 @@ export function Navbar() {
                 {link.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-3.5 -bottom-px h-px origin-left bg-gradient-to-r from-gold/80 to-transparent transition-transform duration-500 ease-silk ${
+                  className={`absolute inset-x-3 -bottom-px h-px origin-left bg-gradient-to-r from-gold/80 to-transparent transition-transform duration-500 ease-silk ${
                     active === link.id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
@@ -140,7 +141,7 @@ export function Navbar() {
             <NavigationMenu viewport={false} className="max-w-none flex-none">
               <NavigationMenuList className="flex-none">
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="group h-auto gap-1.5 rounded-none bg-transparent px-3.5 py-2 text-[12px] font-medium uppercase tracking-[0.16em] text-cream/65 hover:bg-transparent hover:text-cream focus:bg-transparent focus:text-cream data-[state=open]:bg-transparent data-[state=open]:text-cream">
+                  <NavigationMenuTrigger className="group h-auto gap-1.5 rounded-none bg-transparent px-3 py-2 text-[12px] font-medium uppercase tracking-[0.16em] text-cream/65 hover:bg-transparent hover:text-cream focus:bg-transparent focus:text-cream data-[state=open]:bg-transparent data-[state=open]:text-cream">
                     Tonight&rsquo;s Menu
                   </NavigationMenuTrigger>
                   <NavigationMenuContent className="absolute left-1/2 top-full z-50 mt-3 w-[30rem] min-w-[30rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-2xl border border-line bg-coal/[0.98] p-2.5 shadow-[0_50px_120px_-50px_rgba(0,0,0,1)] backdrop-blur-xl md:w-[30rem] md:min-w-[30rem]">
@@ -191,7 +192,7 @@ export function Navbar() {
                 {link.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-3.5 -bottom-px h-px origin-left bg-gradient-to-r from-gold/80 to-transparent transition-transform duration-500 ease-silk ${
+                  className={`absolute inset-x-3 -bottom-px h-px origin-left bg-gradient-to-r from-gold/80 to-transparent transition-transform duration-500 ease-silk ${
                     active === link.id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
@@ -225,7 +226,7 @@ export function Navbar() {
               type="button"
               onClick={() => (user ? openAccount() : openCart())}
               aria-label={user ? "Your account" : "Sign in"}
-              className="inline-flex size-11 items-center justify-center rounded-full border border-line text-cream/85 transition-colors duration-300 hover:border-gold/60 hover:text-gold-light"
+              className="hidden size-11 items-center justify-center rounded-full border border-line text-cream/85 transition-colors duration-300 hover:border-gold/60 hover:text-gold-light sm:inline-flex"
             >
               <UserRound className="size-[18px]" aria-hidden="true" />
             </button>
@@ -238,7 +239,7 @@ export function Navbar() {
               onClick={() => setOpen(true)}
               aria-label="Open menu"
               aria-expanded={open}
-              className="inline-flex size-11 items-center justify-center rounded-full border border-line text-cream transition-colors duration-300 hover:border-gold/60 hover:text-gold-light lg:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-line text-cream transition-colors duration-300 hover:border-gold/60 hover:text-gold-light xl:hidden"
             >
               <MenuIcon className="size-5" aria-hidden="true" />
             </button>
@@ -254,7 +255,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[80] lg:hidden"
+            className="fixed inset-0 z-[80] xl:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
@@ -307,6 +308,21 @@ export function Navbar() {
                 Reserve a Table
                 <ArrowRight className="size-4" aria-hidden="true" />
               </a>
+
+              {/* The account control leaves the header below `sm` so the bar fits
+                  320px phones; it stays reachable here instead. */}
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  if (user) openAccount();
+                  else openCart();
+                }}
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 py-3 text-[11px] uppercase tracking-[0.22em] text-sand/70 transition-colors hover:text-gold-light sm:hidden"
+              >
+                <UserRound className="size-3.5" aria-hidden="true" />
+                {user ? "Your account" : "Sign in"}
+              </button>
 
               <div className="mt-auto space-y-2 pt-10 text-center text-[11px] leading-relaxed text-sand/70">
                 <p>Tue – Sun · 5:00 PM – 11:30 PM</p>

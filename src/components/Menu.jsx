@@ -335,7 +335,7 @@ function DishRow({ dish, index, onOpen, onAdd }) {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay: Math.min(index * 0.025, 0.25), ease: EASE }}
-      className="group relative -mx-3 flex items-center gap-4 rounded-lg border-b border-line/50 px-3 py-3.5 transition-colors duration-300 hover:bg-coal/45"
+      className="group relative -mx-3 flex min-w-0 items-center gap-4 rounded-lg border-b border-line/50 px-3 py-3.5 transition-colors duration-300 hover:bg-coal/45"
     >
       <button
         type="button"
@@ -374,7 +374,7 @@ function DishRow({ dish, index, onOpen, onAdd }) {
               {dish.price}
             </span>
           </span>
-          <span className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-sand/65">
+          <span className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-sand/80">
             {dish.description}
           </span>
         </span>
@@ -500,7 +500,6 @@ export function Menu() {
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute left-1/2 top-0 h-px w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
-        <div className="absolute left-1/2 top-24 size-[46rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(198,164,106,0.09),transparent_65%)]" />
       </div>
 
       <div className="section-shell relative">
@@ -511,7 +510,7 @@ export function Menu() {
             <>
               Cooked over fire,
               <br />
-              <span className="italic text-gold-light">served with intent.</span>
+              served with intent.
             </>
           }
           copy="One grill, nothing frozen. Pick a plate from the belt or browse the full card below."
@@ -538,6 +537,7 @@ export function Menu() {
               <ArrowRight className="size-4" aria-hidden="true" />
             </a>
           }
+          legend={{}}
           labels={{
             add: "Reserve for this dish",
             close: "Close",
@@ -648,7 +648,7 @@ export function Menu() {
             )}
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="relative">
             <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Filter the menu">
               {allCategories.map((item) => {
                 const selected = item === category;
@@ -676,6 +676,12 @@ export function Menu() {
                 );
               })}
             </div>
+            {/* The category rail scrolls horizontally on phones; this fade keeps
+                the cut-off chip reading as "more to the right". */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-ink to-transparent lg:hidden"
+            />
           </Reveal>
         </div>
 

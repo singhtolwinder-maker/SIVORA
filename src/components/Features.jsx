@@ -46,7 +46,6 @@ export function Features() {
       className="relative scroll-mt-24 overflow-hidden border-t border-line/60 bg-ink py-20 lg:py-28"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute -left-48 top-1/4 size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(198,164,106,0.08),transparent_66%)]" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
       </div>
 
@@ -96,7 +95,6 @@ export function Features() {
               text="Fire, patience and the American table"
               delay={0.1}
               className="mt-5 max-w-xl font-serif text-[2.15rem] font-light leading-[1.06] text-cream sm:text-5xl lg:text-[3.3rem]"
-              wordClassName="[&:nth-child(3)]:italic"
             />
             <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-sand sm:text-base">
               SAVORA began with a simple idea: take the comfort food America grew up on and give it

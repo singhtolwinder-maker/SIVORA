@@ -62,7 +62,7 @@
      Type
   ---------------------------------------------------------------- */
   --sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
-  --heading: "Playfair Display", Georgia, serif;
+  --heading: "Newsreader", Georgia, serif;
   --mono: ui-monospace, Consolas, monospace;
 
   color-scheme: dark;
@@ -220,7 +220,8 @@
   }
 
   .display {
-    @apply font-serif font-light leading-[1.03] tracking-[-0.01em] text-cream;
+    @apply font-serif font-light leading-[1.02] tracking-[-0.012em] text-cream;
+    font-optical-sizing: auto;
   }
 
   .btn-gold {
@@ -245,6 +246,14 @@
 
   .hairline {
     @apply h-px w-full bg-gradient-to-r from-transparent via-line to-transparent;
+  }
+
+  /* The belt band adopts the house display face so the light stage reads as
+     part of SAVORA's printed menu rather than a separate widget. */
+  [data-slot="sushi-conveyor-menu"] h2 {
+    font-family: var(--heading);
+    font-weight: 300;
+    letter-spacing: -0.015em;
   }
 
   .grain {

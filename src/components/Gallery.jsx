@@ -107,7 +107,7 @@ export function Gallery() {
             <>
               Low light,
               <br />
-              <span className="italic text-gold-light">long evenings.</span>
+              long evenings.
             </>
           }
           copy="Oak, leather and candlelight. A look inside the dining room, the pass and the bar."

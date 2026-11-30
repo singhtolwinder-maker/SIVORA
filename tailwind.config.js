@@ -9,7 +9,7 @@ export default {
         ink: "#11110F",
         coal: "#191916",
         cream: "#F4EFE6",
-        sand: "#A9A399",
+        sand: "#B3ADA2",
         line: "rgba(198,164,106,0.22)",
         gold: {
           DEFAULT: "#C6A46A",
@@ -102,14 +102,19 @@ export default {
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "Segoe UI", "Roboto", "sans-serif"],
-        serif: ["Playfair Display", "Georgia", "serif"],
+        serif: ["Newsreader", "Georgia", "serif"],
         mono: ["ui-monospace", "Consolas", "monospace"],
       },
       letterSpacing: {
         widest: "0.24em",
         editorial: "0.34em",
       },
+      /* Print-led geometry: surfaces are squared to a hairline edge, never
+         pill-softened. Buttons keep their own rounded-full shape. */
       borderRadius: {
+        lg: "2px",
+        xl: "2px",
+        "2xl": "3px",
         "4xl": "2rem",
         "5xl": "2.75rem",
       },

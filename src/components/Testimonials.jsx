@@ -43,7 +43,6 @@ export function Testimonials() {
       className="relative scroll-mt-24 overflow-hidden border-t border-line/60 bg-coal py-20 lg:py-28"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute left-1/2 top-0 size-[44rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(198,164,106,0.09),transparent_66%)]" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
       </div>
 
@@ -55,11 +54,11 @@ export function Testimonials() {
             <>
               What the room
               <br />
-              <span className="italic text-gold-light">says after.</span>
+              says after.
             </>
           }
         >
-          <div className="mt-5 flex items-center justify-center gap-3 text-sm text-sand">
+          <div className="mt-5 flex items-center gap-3 text-sm text-sand">
             <span className="flex items-center gap-0.5" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((i) => (
                 <Star key={i} className="size-3.5 fill-gold text-gold" />
