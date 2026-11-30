@@ -1281,12 +1281,12 @@ One decision, `isTrustedOrigin(req)` in `backend/src/middleware/requestContext.j
 guards:
 
 1. `Origin` is in `CLIENT_ORIGINS` → allowed, exactly as before.
-2. `Origin`'s host equals `x-forwarded-host` → allowed. Vercel's external rewrite sets
-   `x-forwarded-host` to "the host the visitor requested" (its rewrite documentation lists
-   `x-real-ip`, `x-forwarded-for`, `x-forwarded-host`, `x-forwarded-proto`). When the browser's
-   origin names that same host, the request is same-origin traffic through this deployment's own
-   proxy — no third party is involved — so preview URLs, branch aliases and any future custom
-   domain work without being enumerated.
+2. `Origin`'s host equals `x-forwarded-host` **and** that host is a `*.vercel.app` deployment of
+   this project → allowed. Vercel's external rewrite sets `x-forwarded-host` to "the host the
+   visitor requested" (its rewrite documentation lists `x-real-ip`, `x-forwarded-for`,
+   `x-forwarded-host`, `x-forwarded-proto`). When the browser's origin names that same host, the
+   request is same-origin traffic through this deployment's own proxy — no third party is
+   involved — so preview URLs and branch aliases work without being enumerated.
 3. Anything else → `403 ORIGIN_NOT_ALLOWED`, as before.
 
 `app.js` now passes the same decision to `cors` through its delegate form, so CORS and the CSRF
@@ -1298,18 +1298,25 @@ by guessing. No environment variable was added, removed or changed.
 **Security is unchanged in kind:** the allowlist stays exact, no wildcard is involved, cookies stay
 `HttpOnly` + `Secure` + `SameSite=Lax` on their existing paths, JWTs, refresh rotation and the rate
 limiters are untouched, and a request that merely *claims* someone else's forwarded host is still
-refused. The forwarded-host rule grants nothing new to an attacker: cookies are not sent on
-cross-site subrequests under `SameSite=Lax`, and unauthenticated writes were already possible from
-curl with no `Origin` at all.
+refused.
+
+**The platform restriction was added after production testing, not before it.** Both headers travel
+with the request, so the first deployed version of the rule accepted a hostile origin that supplied
+its own matching `x-forwarded-host` (`403` was expected, `422` came back) — reachable because the
+API also answers directly on its Render hostname. The rule now additionally requires the forwarded
+host to sit under `.vercel.app`, the domain this deployment is served from, which is where the
+host genuinely is this project's own deployment. A custom domain the owner adds belongs in
+`CLIENT_ORIGINS` as before.
 
 ### 25.4 Tests
 
-`cd backend && npm test` — **62/62 pass** (59 before, +3 for this defect):
+`cd backend && npm test` — **63/63 pass** (59 before, +4 for this defect):
 
 | Test | Result |
 | --- | --- |
 | `accepts a deployment URL proxied by that same deployment` | PASS — no longer 403 |
 | `rejects an origin that only claims someone else's forwarded host` | PASS — 403, `ORIGIN_NOT_ALLOWED` |
+| `rejects a foreign origin that matches its own forwarded host` | PASS — 403; added after production exposed the gap |
 | `answers preflight for a deployment URL with that origin` | PASS — 204, `Access-Control-Allow-Origin` echoes it, credentials allowed |
 | `rejects cross-origin state changes` (existing) | PASS — still 403 |
 | Cookie scope and `SameSite` (existing) | PASS |
@@ -1319,12 +1326,65 @@ curl with no `Origin` at all.
 
 | Item | Value |
 | --- | --- |
-| Commit | `fda872a` on `main` (backend only; no frontend change is needed) |
-| Vercel | nothing to deploy — the fix is server-side |
-| Render | **not deployed.** `/api/health` reports the same process (`uptimeSeconds` climbing continuously) ~16 minutes after the push, and the proxied-origin probe still returns 403 |
+| Vercel | nothing to deploy — the fix is server-side; the production alias still serves the unchanged frontend |
+| Render | **deployed and live**, `RENDER_GIT_COMMIT` = `d631cf9` (health reported `uptimeSeconds: 12` immediately after the restart) |
 
-The Render service has not rebuilt for any push today, including this one, while it did build a
-commit containing the earlier `commit` field, so manual builds reach production and pushes do not.
-Its reported `RENDER_GIT_COMMIT` (`6f34236`) does not exist in `singhtolwinder-maker/SIVORA` at all,
-which means the service is either wired to a different repository/branch or carries a stale
-hand-set variable. Either way the repair cannot reach production without a dashboard action.
+The earlier "not deployed" conclusion had a second cause worth recording. Render builds
+`singhtolwinder-maker/SAVORA-BACKEND` — a separate copy of this backend — not
+`SIVORA/my-site/backend`, which is where the repair was first committed. Its `RENDER_GIT_COMMIT`
+(`6f34236`, "fourth comit", 27 Nov) is therefore a real commit, just not one in this repository,
+so the "commit that does not exist" reading was a symptom of looking in the wrong repository.
+The two trees were compared: they differ in exactly the five files this defect touches and nowhere
+else, so the same change was committed to that repository as `7cc9b11` and the follow-up hardening
+as `d631cf9`, and Render rebuilt on each push.
+
+### 25.6 Production verification (measured, not inferred)
+
+All timestamps UTC, against the live services on 30 Nov 2026.
+
+| # | Probe | Expected | Measured |
+| --- | --- | --- | --- |
+| 1 | `POST /api/auth/register`, `Origin` + `X-Forwarded-Host` = deployment URL | not 403 | **422** (validation) |
+| 2 | same, branch alias host | not 403 | **422** |
+| 3 | same, allowlisted alias origin | not 403 | **422** |
+| 4 | foreign `Origin` with its own matching forwarded host | 403 | **403** `ORIGIN_NOT_ALLOWED` |
+| 5 | `Origin: https://evil.example` with our forwarded host | 403 | **403** |
+| 6 | trusted origin with a forged forwarded host | not 403 | **422** (allowlist match; forwarded host not consulted) |
+| 7 | no `Origin` header | not 403 | **422** |
+| 8 | `OPTIONS` preflight, deployment origin | 204 + `Access-Control-Allow-Origin` | **204**, ACAO echoes the origin, `Access-Control-Allow-Credentials: true` |
+| 9 | `OPTIONS` preflight, `https://evil.example` | 403, no ACAO | **403**, no ACAO |
+
+Account flow through `https://savora-restaurant-five.vercel.app` (the visitor path, i.e. through the
+Vercel rewrite), with a fresh controlled account `qa.prodfix.1130@example.com`:
+
+| Step | Result |
+| --- | --- |
+| Register | **201**, `savora_at` + `savora_rt` cookies set (`HttpOnly`) |
+| `GET /api/auth/session`, `GET /api/auth/me` | **200** each |
+| `GET /api/cart` | **200**, empty cart |
+| `POST /api/cart/items` (cheesecake) | **200**, line added |
+| `PATCH /api/cart/items/:id` → qty 3 | **200**, `lineTotalCents: 3600` |
+| `DELETE /api/cart/items/:id` | **200**, cart empty again |
+| Logout | **200**, both cookies cleared |
+| `GET /api/cart` after logout | **401** `AUTH_REQUIRED` |
+| Login with the same credentials | **200**, cookies re-issued |
+| Login with a wrong password | **401** `INVALID_CREDENTIALS` |
+| `POST /api/cart/items` with `Origin: https://evil.example` and a valid session cookie | **403** `ORIGIN_NOT_ALLOWED` |
+
+Browser pass on the production alias (packaged Chromium): the page rendered, the account was created
+from the drawer form, the header changed from "Sign in" to the account button, an item was added from
+the menu card, `SIGN OUT` returned the header to "Sign in", signing in again restored the cart
+(1 dish, $12.00 + $1.07 tax = $13.07). Network log for the whole session: `POST /api/auth/register`
+**201**, `GET /api/cart` **200**, `GET /api/auth/session` **200**, `POST /api/cart/items` **200**,
+`POST /api/auth/logout` **200**, `POST /api/auth/login` **200**, `GET /api/cart` **200** — no failed
+requests, and the console produced **no messages at all**, so no CSP, CORS or hydration errors.
+
+**Not verified, and why:**
+
+- The Render log stream itself needs dashboard credentials this session does not have. The
+equivalent evidence is the server-issued `requestId` on every response above and the status codes;
+no 5xx was observed from any probe.
+- The admin dashboard still has no test credentials, so admin screens remain untested.
+- The `*.vercel.app` restriction assumes the deployment stays on the platform domain. If the site
+  moves to a custom domain, that domain must be added to `CLIENT_ORIGINS`.
+
