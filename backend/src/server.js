@@ -59,6 +59,11 @@ async function main() {
     const host = address === "::" || address === "0.0.0.0" ? "127.0.0.1" : address;
     console.info(`[server] SAVORA API listening on http://${host}:${port}${config.API_PREFIX}`);
     console.info(`[server] environment=${config.NODE_ENV} payments=${config.paymentsEnabled ? "on" : "off"}`);
+    // Printed so a rejected origin can be diagnosed from the deploy log alone
+    // instead of guessing which hostname the allowlist holds.
+    console.info(
+      `[server] cors origins=${config.CLIENT_ORIGINS.join(", ")} (+ same-origin hosts proxied by this deployment)`,
+    );
     for (const warning of config.warnings) console.warn(`[config] ${warning}`);
   });
 

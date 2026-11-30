@@ -8,7 +8,7 @@ import routes from "./routes/index.js";
 import * as paymentController from "./controllers/paymentController.js";
 import { apiLimiter } from "./middleware/rateLimit.js";
 import { sanitizeRequest } from "./middleware/sanitize.js";
-import { originGuard, requestId } from "./middleware/requestContext.js";
+import { isTrustedOrigin, originGuard, requestId } from "./middleware/requestContext.js";
 import { errorHandler, notFoundHandler } from "./middleware/error.js";
 import ApiError from "./utils/ApiError.js";
 
@@ -26,16 +26,22 @@ export function createApp() {
     }),
   );
 
+  // The origin decision lives in one place (isTrustedOrigin) so the CORS layer
+  // and the CSRF guard below cannot disagree about who is allowed. `origin:
+  // true` echoes the caller's own origin, which is only reached once that
+  // origin has been accepted.
   app.use(
-    cors({
-      origin(origin, callback) {
-        if (!origin || config.CLIENT_ORIGINS.includes(origin)) return callback(null, true);
+    cors((req, callback) => {
+      if (!isTrustedOrigin(req)) {
         return callback(ApiError.forbidden("Origin is not allowed.", "ORIGIN_NOT_ALLOWED"));
-      },
-      credentials: true,
-      methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
-      allowedHeaders: ["Content-Type", "Authorization", "X-Request-Id", "Stripe-Signature"],
-      maxAge: 86_400,
+      }
+      return callback(null, {
+        origin: true,
+        credentials: true,
+        methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+        allowedHeaders: ["Content-Type", "Authorization", "X-Request-Id", "Stripe-Signature"],
+        maxAge: 86_400,
+      });
     }),
   );
 

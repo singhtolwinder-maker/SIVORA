@@ -8,22 +8,68 @@ export function requestId(req, res, next) {
   next();
 }
 
+function hostOf(origin) {
+  try {
+    return new URL(origin).host.toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+const loggedProxyHosts = new Set();
+
+/**
+ * Is this browser request allowed to act on the API?
+ *
+ * Two things count as the same party:
+ *
+ *  1. The `Origin` is listed in `CLIENT_ORIGINS` — the canonical production
+ *     origin, and every custom domain the owner adds there.
+ *  2. The `Origin` names the host the visitor actually requested
+ *     (`x-forwarded-host`), which the platform in front of us — Vercel's
+ *     external rewrite in production — adds to every proxied request. The
+ *     browser is then talking to this API through that deployment's own proxy:
+ *     a same-origin request that merely crossed a proxy hop, so no third party
+ *     is involved. Deployment preview URLs and branch aliases therefore work
+ *     without being enumerated in configuration, which is what made the old
+ *     exact-match list reject real users after every deploy.
+ *
+ * Anything else is a third-party origin and is refused. A request with no
+ * `Origin` at all (curl, server to server) passes and still needs a session
+ * cookie, which `SameSite=Lax` withholds from cross-site requests.
+ */
+export function isTrustedOrigin(req) {
+  const origin = req.get("origin");
+  if (!origin) return true;
+  if (config.CLIENT_ORIGINS.includes(origin)) return true;
+
+  const forwardedHost = (req.get("x-forwarded-host") || "").split(",")[0].trim().toLowerCase();
+  const originHost = hostOf(origin);
+  if (!forwardedHost || !originHost || originHost !== forwardedHost) return false;
+
+  // One line per host per process: an unexpected host here is the thing to look
+  // at, and repeating it per request would bury everything else in the logs.
+  if (!loggedProxyHosts.has(forwardedHost)) {
+    loggedProxyHosts.add(forwardedHost);
+    console.info(`[origin] accepting same-origin proxy host ${forwardedHost}`);
+  }
+  return true;
+}
+
 /**
  * CSRF defence-in-depth for cookie sessions: browsers always send Origin on
- * cross-site state-changing requests, so anything not on the allowlist is
- * rejected. Requests with no Origin (curl, server-to-server) are allowed and
- * still require the session cookie.
+ * cross-site state-changing requests, so anything that is not this deployment
+ * is rejected before a handler runs.
  */
 export function originGuard(req, _res, next) {
   if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
+  if (isTrustedOrigin(req)) return next();
 
-  const origin = req.get("origin");
-  if (!origin) return next();
-
-  if (!config.CLIENT_ORIGINS.includes(origin)) {
-    return next(ApiError.forbidden("Request origin is not allowed.", "ORIGIN_NOT_ALLOWED"));
-  }
-  return next();
+  return next(
+    ApiError.forbidden("Request origin is not allowed.", "ORIGIN_NOT_ALLOWED", {
+      origin: req.get("origin") || null,
+    }),
+  );
 }
 
-export default { requestId, originGuard };
+export default { requestId, isTrustedOrigin, originGuard };

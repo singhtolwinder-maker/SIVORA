@@ -21,8 +21,8 @@ export class ApiError extends Error {
     return new ApiError(401, message, { code });
   }
 
-  static forbidden(message = "You do not have access to this resource.", code = "FORBIDDEN") {
-    return new ApiError(403, message, { code });
+  static forbidden(message = "You do not have access to this resource.", code = "FORBIDDEN", details) {
+    return new ApiError(403, message, { code, details });
   }
 
   static notFound(message = "Resource not found.", code = "NOT_FOUND") {

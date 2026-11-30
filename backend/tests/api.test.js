@@ -956,6 +956,48 @@ describe("security", () => {
     assert.equal(response.body.error.code, "ORIGIN_NOT_ALLOWED");
   });
 
+  // Regression: a Vercel deployment URL is a different origin on every deploy,
+  // so an exact-match allowlist rejected registration on it with the same
+  // message while reads kept working. Vercel forwards the visitor's host, and a
+  // request whose Origin names that host is same-origin traffic through this
+  // deployment's own proxy.
+  it("accepts a deployment URL proxied by that same deployment", async () => {
+    const host = "savora-restaurant-abc1234-singhtolwinder-maker.vercel.app";
+    const response = await api
+      .post("/api/contact")
+      .set("Origin", `https://${host}`)
+      .set("X-Forwarded-Host", host)
+      .send({ name: "QA", email: "qa-proxy@example.com", subject: "Feedback", message: "Sent through the deployment proxy." });
+
+    assert.notEqual(response.status, 403, "a proxied same-origin request must not be rejected");
+    assert.notEqual(response.body?.error?.code, "ORIGIN_NOT_ALLOWED");
+  });
+
+  it("rejects an origin that only claims someone else's forwarded host", async () => {
+    const response = await api
+      .post("/api/contact")
+      .set("Origin", "https://evil.example")
+      .set("X-Forwarded-Host", "savora-restaurant-five.vercel.app")
+      .send({ name: "Bad", email: "bad@example.com", subject: "Feedback", message: "Origin does not match the forwarded host." });
+
+    assert.equal(response.status, 403);
+    assert.equal(response.body.error.code, "ORIGIN_NOT_ALLOWED");
+  });
+
+  it("answers preflight for a deployment URL with that origin", async () => {
+    const host = "savora-restaurant-abc1234-singhtolwinder-maker.vercel.app";
+    const response = await api
+      .options("/api/auth/register")
+      .set("Origin", `https://${host}`)
+      .set("Access-Control-Request-Method", "POST")
+      .set("Access-Control-Request-Headers", "content-type")
+      .set("X-Forwarded-Host", host);
+
+    assert.equal(response.status, 204);
+    assert.equal(response.headers["access-control-allow-origin"], `https://${host}`);
+    assert.equal(response.headers["access-control-allow-credentials"], "true");
+  });
+
   it("scopes session cookies and sets SameSite protection", async () => {
     const response = await api
       .post("/api/auth/login")
