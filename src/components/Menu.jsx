@@ -11,6 +11,40 @@ import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 
 const EASE = [0.16, 1, 0.3, 1];
 
+/**
+ * The belt is the 21st.dev kaiten component, which is drawn for a light stage.
+ * These tokens scope the reference's light surface (white ground, near-black
+ * text, the five price-tier ring colours) to that one band, so the rest of the
+ * dark page keeps SAVORA's palette. The plain --color-* values are what the
+ * belt's own color-mix() shading reads, so they are pinned here as well; the
+ * component's dark: rules would otherwise re-tint the belt.
+ */
+const BELT_TOKENS = {
+  "--background": "0 0% 100%",
+  "--foreground": "0 0% 3.9%",
+  "--card": "0 0% 100%",
+  "--card-foreground": "0 0% 3.9%",
+  "--muted-foreground": "0 0% 45.2%",
+  "--border": "0 0% 89.8%",
+  "--ring": "0 0% 63%",
+  "--chart-1": "18 100% 48%",
+  "--chart-2": "175 100% 29.5%",
+  "--chart-3": "196 72.1% 22.9%",
+  "--chart-4": "44 100% 50%",
+  "--chart-5": "36 100% 49.7%",
+  "--color-background": "#ffffff",
+  "--color-foreground": "oklch(14.5% 0 0)",
+  "--color-muted-foreground": "oklch(55.6% 0 0)",
+  "--color-card": "#ffffff",
+  "--color-border": "oklch(92.2% 0 0)",
+  "--belt": "color-mix(in oklab, oklch(14.5% 0 0) 78%, #ffffff)",
+  "--belt-side": "color-mix(in oklab, oklch(14.5% 0 0) 92%, #ffffff)",
+  "--rail": "color-mix(in oklab, oklch(55.6% 0 0) 45%, #ffffff)",
+  "--island": "color-mix(in oklab, oklch(55.6% 0 0) 16%, #ffffff)",
+  "--island-low": "color-mix(in oklab, oklch(55.6% 0 0) 27%, #ffffff)",
+  "--island-wall": "color-mix(in oklab, oklch(55.6% 0 0) 42%, #ffffff)",
+};
+
 /** The house menu. Rendered instantly, then replaced by the live API menu. */
 const fallbackDishes = [
   {
@@ -295,81 +329,65 @@ function DishDialog({ dish, onClose, onAdd }) {
   );
 }
 
-function DishCard({ dish, index, onOpen, onAdd }) {
+function DishRow({ dish, index, onOpen, onAdd }) {
   return (
     <motion.article
-      layout
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12, transition: { duration: 0.25 } }}
-      transition={{ duration: 0.6, delay: Math.min(index * 0.05, 0.3), ease: EASE }}
-      className="group relative overflow-hidden rounded-xl border border-line/80 bg-coal"
+      transition={{ duration: 0.45, delay: Math.min(index * 0.025, 0.25), ease: EASE }}
+      className="group relative -mx-3 flex items-center gap-4 rounded-lg border-b border-line/50 px-3 py-3.5 transition-colors duration-300 hover:bg-coal/45"
     >
       <button
         type="button"
         onClick={() => onOpen(dish)}
-        className="block w-full cursor-pointer text-left"
+        className="flex min-w-0 flex-1 items-center gap-4 text-left outline-none"
         aria-label={`${dish.name}, ${dish.price}. View details.`}
       >
-        <div className="relative overflow-hidden">
+        <span className="relative size-14 shrink-0 overflow-hidden rounded-md border border-line/60 bg-coal sm:size-16">
           <ResponsiveImage
             src={dish.image}
             alt={dish.imageAlt || dish.name}
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            sizes="64px"
             loading="lazy"
             decoding="async"
-            width="600"
-            height="750"
-            className="aspect-[4/5] w-full object-cover transition-transform duration-[1100ms] ease-silk group-hover:scale-[1.06]"
+            width="160"
+            height="160"
+            className="size-full object-cover transition-transform duration-700 ease-silk group-hover:scale-105"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-75" />
+        </span>
 
-          <span className="absolute left-3.5 top-3.5 rounded-full border border-line bg-ink/70 px-2.5 py-1 text-[8px] uppercase tracking-[0.24em] text-cream/80 backdrop-blur-sm">
-            {dish.category}
-          </span>
-
-          {dish.tag && (
-            <span className="absolute right-3.5 top-3.5 rounded-full bg-gold px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.2em] text-ink">
-              {dish.tag}
+        <span className="min-w-0 flex-1">
+          <span className="flex items-baseline gap-3">
+            <span className="truncate font-serif text-[1.05rem] leading-snug text-cream transition-colors duration-300 group-hover:text-gold-light sm:text-lg">
+              {dish.name}
             </span>
-          )}
-
-          <div className="absolute inset-x-0 bottom-0 p-4">
-            <div className="flex items-baseline justify-between gap-4">
-              <h3 className="min-w-0 font-serif text-[1.28rem] leading-[1.15] text-cream transition-colors duration-300 group-hover:text-gold-light">
-                {dish.name}
-              </h3>
-              <span className="shrink-0 rounded-full border border-line/70 bg-ink/70 px-2 py-0.5 font-serif text-[0.95rem] tabular-nums text-gold-light backdrop-blur-sm">
-                {dish.price}
+            {dish.tag && (
+              <span className="hidden shrink-0 text-[8px] uppercase tracking-[0.2em] text-gold/80 sm:inline">
+                {dish.tag}
               </span>
-            </div>
-            <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-sand/80">
-              {dish.description}
-            </p>
-          </div>
-        </div>
+            )}
+            <span
+              className="mx-1 hidden flex-1 translate-y-[-3px] border-t border-dotted border-line/50 sm:block"
+              aria-hidden="true"
+            />
+            <span className="shrink-0 font-serif text-[1.05rem] tabular-nums text-gold-light">
+              {dish.price}
+            </span>
+          </span>
+          <span className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-sand/65">
+            {dish.description}
+          </span>
+        </span>
       </button>
 
-      <div className="flex items-center justify-between gap-3 border-t border-line/60 px-4 py-2.5">
-        <button
-          type="button"
-          onClick={() => onOpen(dish)}
-          className="inline-flex shrink-0 items-center gap-1.5 text-[9px] uppercase tracking-[0.22em] text-sand/55 transition-colors duration-300 hover:text-gold-light"
-          aria-label={`View details for ${dish.name}`}
-        >
-          View details
-          <ArrowRight className="size-3" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={() => onAdd(dish)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold/40 px-3.5 py-1.5 text-[9px] uppercase tracking-[0.18em] text-gold-light transition-colors duration-300 hover:bg-gold/10 hover:text-cream"
-          aria-label={`Add ${dish.name} to your order`}
-        >
-          <Plus className="size-3" aria-hidden="true" />
-          Add
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={() => onAdd(dish)}
+        aria-label={`Add ${dish.name} to your order`}
+        className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-line/70 text-sand/70 transition-all duration-300 hover:border-gold/60 hover:text-gold-light focus-visible:border-gold/60 focus-visible:text-gold-light lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100"
+      >
+        <Plus className="size-3.5" aria-hidden="true" />
+      </button>
     </motion.article>
   );
 }
@@ -425,6 +443,17 @@ export function Menu() {
     [category, dishes],
   );
 
+  // Groups keep the printed-menu reading order: Prime Cuts first, then the
+  // signatures, then starters and desserts.
+  const grouped = useMemo(() => {
+    const seen = [...new Set(filtered.map((dish) => dish.category))];
+    const order = allCategories.filter((name) => name !== "All" && seen.includes(name));
+    return order.map((name) => ({
+      name,
+      items: filtered.filter((dish) => dish.category === name),
+    }));
+  }, [allCategories, filtered]);
+
   useEffect(() => {
     if (!toast) return;
     const timer = window.setTimeout(() => setToast(""), 4200);
@@ -432,6 +461,21 @@ export function Menu() {
   }, [toast]);
 
   const closeDish = () => setOpenDish(null);
+
+  // The reference belt carries eight large plates and a five-ring price legend.
+  // The component sizes each plate from the plate count, so twelve dishes shrink
+  // the loop to its 96px floor and flatten the oval. Seed one dish per price tier
+  // first (that keeps all five legend rings) and fill the rest of the belt after.
+  const beltDishes = useMemo(() => {
+    const perTier = new Map();
+    for (const dish of dishes) {
+      const tier = dish.tier ?? 3;
+      if (!perTier.has(tier)) perTier.set(tier, dish);
+    }
+    const seeded = [...perTier.values()];
+    const rest = dishes.filter((dish) => !seeded.includes(dish));
+    return [...seeded, ...rest].slice(0, 8);
+  }, [dishes]);
 
   // The house fallback menu is not in the database, so only live dishes can be
   // ordered. The API expects the Mongo id, never the slug.
@@ -472,31 +516,41 @@ export function Menu() {
           }
           copy="One grill, nothing frozen. Pick a plate from the belt or browse the full card below."
         />
+      </div>
 
-        {/* Conveyor — original animation, retinted */}
-        <Reveal delay={0.1} className="mt-12 lg:mt-14">
-          <div className="relative rounded-2xl border border-line/70 bg-gradient-to-b from-coal/60 to-ink/40 px-3 py-6 sm:px-6 sm:py-8">
-            <SushiConveyorMenu
-              items={dishes}
-              eyebrow=""
-              heading=""
-              caption="Drag the belt, or pick a plate to read tonight's dish."
-              speed={20}
-              autoplay
-              interval={3800}
-              legend={{}}
-              labels={{
-                add: "Reserve for this dish",
-                close: "Close",
-                previous: "Previous dish",
-                next: "Next dish",
-                pause: "Pause the belt",
-              }}
-              onAdd={handleAdd}
-              className="mx-auto max-w-4xl bg-transparent"
-            />
-          </div>
-        </Reveal>
+      {/* Kaiten belt — full-bleed light band, composed like the reference: a 24rem
+          text column beside a belt that fills the rest of a 1280px stage. */}
+      <Reveal delay={0.1} className="mt-12 lg:mt-14">
+        <SushiConveyorMenu
+          items={beltDishes}
+          eyebrow="The belt · tonight's cuts"
+          heading="Tonight's cuts keep turning, right on the page."
+          caption="Hover to stop the belt, flick to spin it, pick a plate to order."
+          speed={20}
+          autoplay
+          interval={3800}
+          action={
+            <a
+              href="#full-card"
+              className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              See the full menu
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+          }
+          labels={{
+            add: "Reserve for this dish",
+            close: "Close",
+            previous: "Previous dish",
+            next: "Next dish",
+            pause: "Pause the belt",
+          }}
+          onAdd={handleAdd}
+          style={BELT_TOKENS}
+        />
+      </Reveal>
+
+      <div className="section-shell relative">
 
         <AnimatePresence>
           {toast && (
@@ -575,7 +629,10 @@ export function Menu() {
         </Reveal>
 
         {/* Filters */}
-        <div className="mt-16 flex flex-col gap-6 border-t border-line/60 pt-10 sm:mt-20 lg:flex-row lg:items-end lg:justify-between">
+        <div
+          id="full-card"
+          className="mt-16 flex scroll-mt-28 flex-col gap-6 border-t border-line/60 pt-10 sm:mt-20 lg:flex-row lg:items-end lg:justify-between"
+        >
           <Reveal>
             <p className="font-serif text-2xl font-light text-cream sm:text-3xl">The full card</p>
             <p className="mt-1.5 text-[12px] uppercase tracking-[0.22em] text-sand/60" aria-live="polite">
@@ -622,13 +679,41 @@ export function Menu() {
           </Reveal>
         </div>
 
-        {/* Dish grid */}
-        <motion.div layout className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((dish, i) => (
-              <DishCard key={dish.id} dish={dish} index={i} onOpen={setOpenDish} onAdd={handleAdd} />
-            ))}
-          </AnimatePresence>
+        {/* The full card — a printed menu, not a card wall: each course keeps a
+            numbered rail on the left and its plates on the right. */}
+        <motion.div
+          key={category}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: EASE }}
+          className="mt-12"
+        >
+          {grouped.map((group, groupIndex) => (
+            <div
+              key={group.name}
+              className="grid gap-y-4 border-t border-line/60 py-7 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-x-14 lg:py-9"
+            >
+              <div className="flex items-baseline justify-between gap-3 lg:block">
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.2em] text-gold/60">
+                    {String(groupIndex + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-1.5 font-serif text-2xl font-light leading-tight text-cream">
+                    {group.name}
+                  </h3>
+                </div>
+                <p className="text-[9px] uppercase tracking-[0.26em] text-sand/45 lg:mt-2">
+                  {group.items.length} {group.items.length === 1 ? "plate" : "plates"}
+                </p>
+              </div>
+
+              <div className="grid min-w-0 gap-x-12 xl:grid-cols-2">
+                {group.items.map((dish, i) => (
+                  <DishRow key={dish.id} dish={dish} index={i} onOpen={setOpenDish} onAdd={handleAdd} />
+                ))}
+              </div>
+            </div>
+          ))}
         </motion.div>
 
         <Reveal className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-line/60 pt-7 sm:flex-row">
