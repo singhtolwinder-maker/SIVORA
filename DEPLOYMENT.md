@@ -181,6 +181,11 @@ origin, and falls back to `index.html` for every other path so client-side route
   A missing entry surfaces in the browser as `403 ORIGIN_NOT_ALLOWED` on
   POST/PATCH/DELETE while GETs (including the menu) still work, which is the
   signature of this misconfiguration.
+* Deployment URLs and branch aliases do **not** need adding: Vercel forwards the
+  visitor's host as `x-forwarded-host`, and a request whose `Origin` names that
+  host is same-origin traffic through this deployment's own proxy, so it is
+  accepted. The boot log prints the allowlist and each proxied host it accepts
+  once, which is enough to diagnose any remaining rejection from the logs.
 * Keep `COOKIE_SAMESITE=lax` here: Vercel's rewrite makes the requests
   same-origin, so the session cookies are first-party.
 

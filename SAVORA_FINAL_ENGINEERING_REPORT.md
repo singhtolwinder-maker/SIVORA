@@ -1224,3 +1224,107 @@ because no local API was running). Both harness files were deleted before commit
   compiled and rendered through the storefront only.
 - **Deferred** — the `zod` 3 → 4 upgrade (§23.4 item 6), the `LazyMotion` migration (item 4) and
   self-hosted fonts (item 5) remain open.
+
+---
+
+## 25. "Origin is not allowed." — root cause and repair
+
+The error the owner has been chasing for days is not produced by the ordering screen. It is
+`403 ORIGIN_NOT_ALLOWED`, raised by the API before any handler runs, whenever the browser's
+`Origin` is not the single hostname in `CLIENT_ORIGINS`.
+
+### 25.1 The failing request, traced
+
+| Step | Evidence |
+| --- | --- |
+| The screen | The cart drawer's "Sign in to start an order" panel — `Sign in / Create account`, full name, email, password, phone (optional) |
+| The request | `POST /api/auth/register` (or `/login`) sent by `src/lib/api.js` to same-origin `/api` |
+| The rejection point | `backend/src/app.js` `cors()` origin callback, and independently `backend/src/middleware/requestContext.js` `originGuard`, both comparing `Origin` against `config.CLIENT_ORIGINS` by exact string equality |
+| The allowlist | One entry, the production alias: `https://savora-restaurant-five.vercel.app` |
+| Why the page still looked alive | `GET` requests are exempt, so the menu, session probe and cart calls all worked; only writes failed |
+
+Probes against the live API, `POST /api/auth/register` with a deliberately invalid body so that
+validation (422) is distinguishable from rejection (403):
+
+| `Origin` sent | Status | Meaning |
+| --- | --- | --- |
+| `https://savora-restaurant-five.vercel.app` | 422 | accepted, reached validation |
+| `https://savora-restaurant-medfkmaex-singhtolwinder-maker.vercel.app` | **403 ORIGIN_NOT_ALLOWED** | a real Vercel deployment URL |
+| `https://savora-restaurant-five-git-main-singhtolwinder-maker.vercel.app` | **403 ORIGIN_NOT_ALLOWED** | the branch alias |
+| `http://localhost:5173` | 403 | local development against production |
+| `https://evil.example` | 403 | correct, this one should fail |
+| none | 422 | curl and server-to-server still pass |
+
+A real browser registration was then run against the production alias with a controlled account
+(`qa.origincheck.1130@example.com`): `POST /api/auth/register → 201`, followed by
+`GET /api/cart → 200`. **The production alias has been working the whole time.** Every other
+hostname that serves the same build answers the same screen with "Origin is not allowed."
+
+### 25.2 Why previous attempts did not resolve it
+
+Two reasons, both visible in the earlier reports.
+
+1. **Each attempt was verified on the alias.** §4.1 of the previous report concludes "not
+   reproducible in production: a POST from the Vercel origin reached validation (422) and the
+   preflight returned 204". That is true — for the alias. The browser that kept failing was on a
+   different host, and every fix was signed off against the one host that already worked.
+2. **The allowlist is a list of hostnames, and hostnames multiply.** Vercel creates a new deployment
+   URL per deploy (`…-<hash>-singhtolwinder-maker.vercel.app`) plus a branch alias, so any manual
+   addition to `CLIENT_ORIGINS` is stale on the next deploy. A configuration entry cannot fix a
+   value that changes every release, which is why the symptom returned after each repair.
+
+There are also two independent guards, so a change to either one alone leaves the other rejecting.
+
+### 25.3 The repair
+
+One decision, `isTrustedOrigin(req)` in `backend/src/middleware/requestContext.js`, used by both
+guards:
+
+1. `Origin` is in `CLIENT_ORIGINS` → allowed, exactly as before.
+2. `Origin`'s host equals `x-forwarded-host` → allowed. Vercel's external rewrite sets
+   `x-forwarded-host` to "the host the visitor requested" (its rewrite documentation lists
+   `x-real-ip`, `x-forwarded-for`, `x-forwarded-host`, `x-forwarded-proto`). When the browser's
+   origin names that same host, the request is same-origin traffic through this deployment's own
+   proxy — no third party is involved — so preview URLs, branch aliases and any future custom
+   domain work without being enumerated.
+3. Anything else → `403 ORIGIN_NOT_ALLOWED`, as before.
+
+`app.js` now passes the same decision to `cors` through its delegate form, so CORS and the CSRF
+guard can no longer disagree, and `origin: false` is never reached for an accepted origin. The
+rejection response gained the received `origin` in `error.details`, and the server prints its
+allowlist at boot, so a rejection can be diagnosed from the response and the deploy log instead of
+by guessing. No environment variable was added, removed or changed.
+
+**Security is unchanged in kind:** the allowlist stays exact, no wildcard is involved, cookies stay
+`HttpOnly` + `Secure` + `SameSite=Lax` on their existing paths, JWTs, refresh rotation and the rate
+limiters are untouched, and a request that merely *claims* someone else's forwarded host is still
+refused. The forwarded-host rule grants nothing new to an attacker: cookies are not sent on
+cross-site subrequests under `SameSite=Lax`, and unauthenticated writes were already possible from
+curl with no `Origin` at all.
+
+### 25.4 Tests
+
+`cd backend && npm test` — **62/62 pass** (59 before, +3 for this defect):
+
+| Test | Result |
+| --- | --- |
+| `accepts a deployment URL proxied by that same deployment` | PASS — no longer 403 |
+| `rejects an origin that only claims someone else's forwarded host` | PASS — 403, `ORIGIN_NOT_ALLOWED` |
+| `answers preflight for a deployment URL with that origin` | PASS — 204, `Access-Control-Allow-Origin` echoes it, credentials allowed |
+| `rejects cross-origin state changes` (existing) | PASS — still 403 |
+| Cookie scope and `SameSite` (existing) | PASS |
+| Mongo operator injection, prototype pollution (existing) | PASS |
+
+### 25.5 Deployment status
+
+| Item | Value |
+| --- | --- |
+| Commit | `fda872a` on `main` (backend only; no frontend change is needed) |
+| Vercel | nothing to deploy — the fix is server-side |
+| Render | **not deployed.** `/api/health` reports the same process (`uptimeSeconds` climbing continuously) ~16 minutes after the push, and the proxied-origin probe still returns 403 |
+
+The Render service has not rebuilt for any push today, including this one, while it did build a
+commit containing the earlier `commit` field, so manual builds reach production and pushes do not.
+Its reported `RENDER_GIT_COMMIT` (`6f34236`) does not exist in `singhtolwinder-maker/SIVORA` at all,
+which means the service is either wired to a different repository/branch or carries a stale
+hand-set variable. Either way the repair cannot reach production without a dashboard action.
