@@ -13,29 +13,29 @@ const EASE = [0.16, 1, 0.3, 1];
 
 /**
  * The belt is the 21st.dev kaiten component, which is drawn for a light stage.
- * These tokens pin it to SAVORA's warm paper and re-tone its five plate rings to
- * the house palette (cream, olive, rust, stone), so the band reads as part of
+ * These tokens pin it to SAVORA's neutral paper and re-tone its five plate rings
+ * to the house palette (paper, olive, rust, stone), so the band reads as part of
  * the printed menu rather than a widget dropped onto the page. The plain
  * --color-* values are what the belt's own color-mix() shading reads.
  */
 const BELT_TOKENS = {
-  "--background": "41 45% 92%",
-  "--foreground": "40 14% 8%",
-  "--card": "41 45% 94%",
-  "--card-foreground": "40 14% 8%",
-  "--muted-foreground": "40 9% 36%",
-  "--border": "40 12% 78%",
+  "--background": "40 22% 98%",
+  "--foreground": "0 0% 10%",
+  "--card": "0 0% 100%",
+  "--card-foreground": "0 0% 10%",
+  "--muted-foreground": "60 2% 42%",
+  "--border": "60 4% 86%",
   "--ring": "88 29% 27%",
-  "--chart-1": "41 40% 84%",
+  "--chart-1": "40 10% 93%",
   "--chart-2": "88 25% 60%",
   "--chart-3": "88 29% 34%",
   "--chart-4": "18 50% 50%",
-  "--chart-5": "40 12% 35%",
-  "--color-background": "#F4EEE1",
-  "--color-foreground": "#191712",
-  "--color-muted-foreground": "#6F685B",
-  "--color-card": "#F4EEE1",
-  "--color-border": "#D8CDB8",
+  "--chart-5": "0 0% 30%",
+  "--color-background": "#FBFAF8",
+  "--color-foreground": "#1A1A1A",
+  "--color-muted-foreground": "#6E6E69",
+  "--color-card": "#FFFFFF",
+  "--color-border": "#DCDBD7",
 };
 
 /** The house menu. Rendered instantly, then replaced by the live API menu. */
@@ -251,14 +251,14 @@ function DishDialog({ dish, onClose, onAdd }) {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 24, opacity: 0 }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="relative max-h-[92svh] w-full max-w-3xl overflow-y-auto bg-paper shadow-[0_60px_140px_-50px_rgba(25,23,18,0.6)]"
+            className="relative max-h-[92svh] w-full max-w-3xl overflow-y-auto bg-white shadow-[0_60px_140px_-50px_rgba(20,20,20,0.55)]"
           >
             <button
               ref={closeRef}
               type="button"
               onClick={onClose}
               aria-label="Close dish details"
-              className="absolute right-4 top-4 z-10 inline-flex size-9 items-center justify-center bg-paper/90 text-ink transition-colors hover:text-rust"
+              className="absolute right-4 top-4 z-10 inline-flex size-9 items-center justify-center bg-white/90 text-ink transition-colors hover:text-rust"
             >
               <X className="size-4" aria-hidden="true" />
             </button>

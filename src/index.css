@@ -5,65 +5,67 @@
 :root {
   /* ---------------------------------------------------------------
      SAVORA — Modern American Contemporary
-     Warm ivory stock, charcoal ink, botanical olive, burnt rust.
+     Neutral ivory stock, crisp charcoal ink, botanical olive, burnt rust.
+     Every surface is stripped of yellow: the page is near-white, the
+     alternating band a cool paper grey, and cards read a step brighter.
   ---------------------------------------------------------------- */
-  --paper: #f4eee1;
-  --paper-2: #eae1d0;
-  --paper-3: #ded3bd;
-  --ink: #191712;
-  --ink-2: #23201a;
-  --body: #4a463d;
-  --muted: #6f685b;
+  --paper: #fbfaf8;
+  --paper-2: #f3f3f0;
+  --paper-3: #e7e6e2;
+  --ink: #1a1a1a;
+  --ink-2: #242424;
+  --body: #4a4a47;
+  --muted: #6e6e69;
   --olive: #4b5a32;
   --olive-light: #6b7d4b;
   --olive-deep: #333f1d;
   --rust: #ae512e;
   --rust-light: #c86a44;
   --rust-deep: #873c1e;
-  --hair: rgba(25, 23, 18, 0.14);
-  --hair-light: rgba(244, 238, 225, 0.2);
+  --hair: rgba(26, 26, 26, 0.12);
+  --hair-light: rgba(251, 250, 248, 0.2);
 
   /* Semantic tokens (HSL triplets consumed by tailwind.config.js) */
-  --background: 41 45% 92%;
-  --foreground: 40 14% 8%;
+  --background: 40 22% 98%;
+  --foreground: 0 0% 10%;
 
-  --card: 41 45% 92%;
-  --card-foreground: 40 14% 8%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10%;
 
-  --popover: 41 45% 94%;
-  --popover-foreground: 40 14% 8%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
 
   --primary: 88 29% 27%;
-  --primary-foreground: 41 45% 92%;
+  --primary-foreground: 40 22% 98%;
 
-  --secondary: 40 32% 86%;
-  --secondary-foreground: 40 14% 10%;
+  --secondary: 60 10% 95%;
+  --secondary-foreground: 0 0% 10%;
 
-  --muted: 40 30% 88%;
-  --muted-foreground: 40 9% 36%;
+  --muted: 60 10% 95%;
+  --muted-foreground: 60 2% 42%;
 
   --accent: 18 58% 43%;
-  --accent-foreground: 41 45% 92%;
+  --accent-foreground: 40 22% 98%;
 
   --destructive: 6 62% 42%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 40 12% 76%;
-  --input: 40 12% 76%;
+  --border: 60 4% 86%;
+  --input: 60 4% 86%;
   --ring: 88 29% 27%;
 
-  --chart-1: 41 40% 84%;
+  --chart-1: 40 10% 93%;
   --chart-2: 88 25% 55%;
   --chart-3: 88 29% 38%;
   --chart-4: 18 45% 47%;
-  --chart-5: 40 12% 30%;
+  --chart-5: 0 0% 30%;
 
   /* Plain values read by the conveyor's color-mix() shading */
-  --color-background: #f4eee1;
-  --color-foreground: #191712;
-  --color-muted-foreground: #6f685b;
-  --color-card: #f4eee1;
-  --color-border: #d8cdb8;
+  --color-background: #fbfaf8;
+  --color-foreground: #1a1a1a;
+  --color-muted-foreground: #6e6e69;
+  --color-card: #ffffff;
+  --color-border: #dcdbd7;
 
   /* ---------------------------------------------------------------
      Type
@@ -167,7 +169,7 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #c9bda6;
+    background: #cdccc7;
     border-radius: 999px;
     border: 2px solid var(--paper);
   }
@@ -258,7 +260,7 @@
   /* Underline field: quieter than a filled box, and it keeps forms looking
      like a printed order pad rather than a SaaS dashboard. */
   .field {
-    @apply w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-[15px] text-ink placeholder:text-stone-soft/70 transition-colors duration-300 focus:border-rust focus:outline-none;
+    @apply w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-[15px] text-ink placeholder:text-stone-soft/80 transition-colors duration-300 focus:border-rust focus:outline-none;
     border-radius: 0;
   }
 
@@ -277,12 +279,12 @@
 
   /* Forms that sit on charcoal reuse the paper field classes, re-toned here. */
   .form-inverse .field {
-    color: #f4eee1;
-    border-bottom-color: rgba(244, 238, 225, 0.26);
+    color: #fbfaf8;
+    border-bottom-color: rgba(251, 250, 248, 0.26);
   }
 
   .form-inverse .field::placeholder {
-    color: rgba(244, 238, 225, 0.36);
+    color: rgba(251, 250, 248, 0.38);
   }
 
   .form-inverse .field:focus,
@@ -291,12 +293,12 @@
   }
 
   .form-inverse .field-label {
-    color: rgba(244, 238, 225, 0.55);
+    color: rgba(251, 250, 248, 0.58);
   }
 
   .form-inverse option {
-    background-color: #23201a;
-    color: #f4eee1;
+    background-color: #242424;
+    color: #fbfaf8;
   }
 
   .hairline {

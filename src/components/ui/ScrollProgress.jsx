@@ -29,7 +29,7 @@ export function BackToTop() {
 
     // The footer carries its own “Back to top” link; hiding the floating
     // button there keeps one control instead of two in the same corner.
-    const footer = document.querySelector("footer");
+    const footer = document.getElementById("contact");
     const observer =
       footer && typeof IntersectionObserver !== "undefined"
         ? new IntersectionObserver(([entry]) => setAtFooter(entry.isIntersecting))
@@ -57,7 +57,7 @@ export function BackToTop() {
           exit={{ opacity: 0, scale: 0.8, y: 12 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-[65] hidden size-11 items-center justify-center border border-ink/25 bg-paper/90 text-ink shadow-[0_18px_40px_-20px_rgba(25,23,18,0.6)] backdrop-blur-md transition-colors duration-300 hover:border-rust hover:bg-rust hover:text-paper md:bottom-8 md:right-8 md:inline-flex"
+          className="fixed bottom-6 right-6 z-[65] hidden size-11 items-center justify-center border border-ink/20 bg-white/90 text-ink shadow-[0_18px_40px_-20px_rgba(20,20,20,0.5)] backdrop-blur-md transition-colors duration-300 hover:border-rust hover:bg-rust hover:text-paper md:bottom-8 md:right-8 md:inline-flex"
         >
           <ArrowUp className="size-4" aria-hidden="true" />
         </motion.button>

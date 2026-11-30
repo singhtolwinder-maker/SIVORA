@@ -6,19 +6,22 @@ export default {
     extend: {
       colors: {
         /* SAVORA — Modern American Contemporary.
-           Ivory stock, charcoal ink, botanical olive, burnt rust. */
+           Neutral ivory stock, crisp charcoal ink, botanical olive, burnt rust.
+           Surfaces carry no yellow cast: the paper is a near-white with the
+           faintest ivory warmth, and cards sit a step brighter than the page. */
         paper: {
-          DEFAULT: "#F4EEE1",
-          2: "#EAE1D0",
-          3: "#DED3BD",
+          DEFAULT: "#FBFAF8",
+          2: "#F3F3F0",
+          3: "#E7E6E2",
         },
+        surface: "#FFFFFF",
         ink: {
-          DEFAULT: "#191712",
-          soft: "#23201A",
+          DEFAULT: "#1A1A1A",
+          soft: "#242424",
         },
         stone: {
-          DEFAULT: "#4A463D",
-          soft: "#6F685B",
+          DEFAULT: "#4A4A47",
+          soft: "#6E6E69",
         },
         olive: {
           DEFAULT: "#4B5A32",
@@ -30,14 +33,14 @@ export default {
           light: "#C86A44",
           deep: "#873C1E",
         },
-        hair: "rgba(25,23,18,0.14)",
+        hair: "rgba(26,26,26,0.12)",
 
         /* Legacy names kept so shared primitives and the dashboard keep
            resolving: on the storefront `cream` is the paper, `ink` its ink. */
-        cream: "#F4EEE1",
-        sand: "#B6AC99",
-        coal: "#23201A",
-        line: "rgba(244,238,225,0.16)",
+        cream: "#FBFAF8",
+        sand: "#ACACA7",
+        coal: "#242424",
+        line: "rgba(251,250,248,0.16)",
         gold: {
           DEFAULT: "#4B5A32",
           light: "#6B7D4B",
@@ -46,9 +49,9 @@ export default {
         },
 
         amber: {
-          50: "#F7F2E7",
-          100: "#F4EEE1",
-          200: "#E4DBC7",
+          50: "#FAFAF8",
+          100: "#F4F4F1",
+          200: "#E7E6E2",
           300: "#8FA06B",
           400: "#74874F",
           500: "#5C6E3D",
@@ -59,17 +62,17 @@ export default {
           950: "#12170B",
         },
         neutral: {
-          50: "#F7F2E7",
-          100: "#F4EEE1",
-          200: "#E4DBC7",
-          300: "#C7BBA4",
-          400: "#9E9481",
-          500: "#7C7466",
-          600: "#615B50",
-          700: "#484339",
-          800: "#302C24",
-          900: "#1E1B15",
-          950: "#191712",
+          50: "#FAFAF8",
+          100: "#F4F4F1",
+          200: "#E7E6E2",
+          300: "#C9C8C3",
+          400: "#9C9B96",
+          500: "#7A7975",
+          600: "#5F5E5A",
+          700: "#474642",
+          800: "#2F2F2D",
+          900: "#1E1E1D",
+          950: "#1A1A1A",
         },
 
         /* Semantic tokens for the conveyor + form primitives */
@@ -118,11 +121,11 @@ export default {
           gold: "#4B5A32",
           "gold-light": "#6B7D4B",
           "gold-dark": "#333F1D",
-          cream: "#F4EEE1",
-          dark: "#191712",
-          charcoal: "#23201A",
-          ink: "#14120D",
-          smoke: "#23201A",
+          cream: "#FBFAF8",
+          dark: "#1A1A1A",
+          charcoal: "#242424",
+          ink: "#141414",
+          smoke: "#242424",
           olive: "#4B5A32",
           rust: "#AE512E",
         },

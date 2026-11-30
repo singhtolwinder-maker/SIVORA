@@ -96,8 +96,8 @@ export function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-[60] transition-all duration-500 ease-silk ${
           scrolled
-            ? "border-b border-ink/15 bg-paper/95 backdrop-blur-md"
-            : "border-b border-ink/10 bg-paper/80 backdrop-blur-sm"
+            ? "border-b border-ink/12 bg-white/95 backdrop-blur-md"
+            : "border-b border-ink/10 bg-white/95 backdrop-blur-sm"
         }`}
       >
         <nav
@@ -253,7 +253,7 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 32 }}
-              className="absolute left-0 top-0 flex h-full w-[min(90vw,25rem)] flex-col overflow-y-auto bg-paper"
+              className="absolute left-0 top-0 flex h-full w-[min(90vw,25rem)] flex-col overflow-y-auto bg-white"
             >
               <div className="flex items-center justify-between border-b border-ink/12 px-6 py-5">
                 <span className="flex items-baseline gap-2">

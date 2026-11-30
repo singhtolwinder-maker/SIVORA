@@ -144,7 +144,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.9, ease: EASE }}
-            className="absolute inset-x-5 bottom-5 border-l-2 border-rust bg-paper/95 p-5 backdrop-blur-sm sm:inset-x-auto sm:bottom-8 sm:left-8 sm:w-[19rem] sm:p-6"
+            className="absolute inset-x-5 bottom-5 border-l-2 border-rust bg-white/95 p-5 backdrop-blur-sm sm:inset-x-auto sm:bottom-8 sm:left-8 sm:w-[19rem] sm:p-6"
           >
             <p className="label text-rust">Tonight at Savora</p>
             <p className="mt-2.5 font-serif text-[1.35rem] font-light leading-[1.25] text-ink">

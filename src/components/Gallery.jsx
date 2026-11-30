@@ -78,7 +78,7 @@ function Frame({ shot, index, className, height, onOpen, lastFocusedRef }) {
             decoding="async"
             className="size-full object-cover transition-transform duration-[1200ms] ease-silk group-hover:scale-[1.04]"
           />
-          <span className="absolute right-0 top-0 inline-flex size-8 items-center justify-center bg-paper/85 text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+          <span className="absolute right-0 top-0 inline-flex size-8 items-center justify-center bg-white/90 text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
             <Expand className="size-3.5" aria-hidden="true" />
           </span>
         </span>
