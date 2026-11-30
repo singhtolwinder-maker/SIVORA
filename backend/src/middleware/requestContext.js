@@ -18,6 +18,12 @@ function hostOf(origin) {
 
 const loggedProxyHosts = new Set();
 
+// Hosts under this suffix belong to the hosting platform this API is deployed
+// behind. The proxied-origin rule below is limited to them on purpose: the
+// headers it reads travel with the request, so a client calling the API on its
+// own hostname could otherwise claim any origin/host pair it liked.
+const PLATFORM_HOST_SUFFIX = ".vercel.app";
+
 /**
  * Is this browser request allowed to act on the API?
  *
@@ -27,16 +33,19 @@ const loggedProxyHosts = new Set();
  *     origin, and every custom domain the owner adds there.
  *  2. The `Origin` names the host the visitor actually requested
  *     (`x-forwarded-host`), which the platform in front of us — Vercel's
- *     external rewrite in production — adds to every proxied request. The
+ *     external rewrite in production — adds to every proxied request, and that
+ *     host is a deployment of this project on the platform's own domain. The
  *     browser is then talking to this API through that deployment's own proxy:
  *     a same-origin request that merely crossed a proxy hop, so no third party
  *     is involved. Deployment preview URLs and branch aliases therefore work
  *     without being enumerated in configuration, which is what made the old
  *     exact-match list reject real users after every deploy.
  *
- * Anything else is a third-party origin and is refused. A request with no
- * `Origin` at all (curl, server to server) passes and still needs a session
- * cookie, which `SameSite=Lax` withholds from cross-site requests.
+ * Anything else is a third-party origin and is refused, including a foreign
+ * origin presented together with a forwarded host of its own choosing. A
+ * request with no `Origin` at all (curl, server to server) passes and still
+ * needs a session cookie, which `SameSite=Lax` withholds from cross-site
+ * requests.
  */
 export function isTrustedOrigin(req) {
   const origin = req.get("origin");
@@ -46,6 +55,7 @@ export function isTrustedOrigin(req) {
   const forwardedHost = (req.get("x-forwarded-host") || "").split(",")[0].trim().toLowerCase();
   const originHost = hostOf(origin);
   if (!forwardedHost || !originHost || originHost !== forwardedHost) return false;
+  if (!forwardedHost.endsWith(PLATFORM_HOST_SUFFIX)) return false;
 
   // One line per host per process: an unexpected host here is the thing to look
   // at, and repeating it per request would bury everything else in the logs.

@@ -984,6 +984,20 @@ describe("security", () => {
     assert.equal(response.body.error.code, "ORIGIN_NOT_ALLOWED");
   });
 
+  // The forwarded host travels with the request, so a client that reaches the
+  // API on its own hostname can supply any pair it wants. Only the platform's
+  // own deployment hosts are accepted through that rule.
+  it("rejects a foreign origin that matches its own forwarded host", async () => {
+    const response = await api
+      .post("/api/contact")
+      .set("Origin", "https://evil.example")
+      .set("X-Forwarded-Host", "evil.example")
+      .send({ name: "Bad", email: "bad@example.com", subject: "Feedback", message: "Claims to be its own proxy." });
+
+    assert.equal(response.status, 403);
+    assert.equal(response.body.error.code, "ORIGIN_NOT_ALLOWED");
+  });
+
   it("answers preflight for a deployment URL with that origin", async () => {
     const host = "savora-restaurant-abc1234-singhtolwinder-maker.vercel.app";
     const response = await api
