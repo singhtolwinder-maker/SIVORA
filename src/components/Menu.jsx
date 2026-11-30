@@ -13,36 +13,29 @@ const EASE = [0.16, 1, 0.3, 1];
 
 /**
  * The belt is the 21st.dev kaiten component, which is drawn for a light stage.
- * These tokens scope the reference's light surface (white ground, near-black
- * text, the five price-tier ring colours) to that one band, so the rest of the
- * dark page keeps SAVORA's palette. The plain --color-* values are what the
- * belt's own color-mix() shading reads, so they are pinned here as well; the
- * component's dark: rules would otherwise re-tint the belt.
+ * These tokens pin it to SAVORA's warm paper and re-tone its five plate rings to
+ * the house palette (cream, olive, rust, stone), so the band reads as part of
+ * the printed menu rather than a widget dropped onto the page. The plain
+ * --color-* values are what the belt's own color-mix() shading reads.
  */
 const BELT_TOKENS = {
-  "--background": "0 0% 100%",
-  "--foreground": "0 0% 3.9%",
-  "--card": "0 0% 100%",
-  "--card-foreground": "0 0% 3.9%",
-  "--muted-foreground": "0 0% 45.2%",
-  "--border": "0 0% 89.8%",
-  "--ring": "0 0% 63%",
-  "--chart-1": "18 100% 48%",
-  "--chart-2": "175 100% 29.5%",
-  "--chart-3": "196 72.1% 22.9%",
-  "--chart-4": "44 100% 50%",
-  "--chart-5": "36 100% 49.7%",
-  "--color-background": "#ffffff",
-  "--color-foreground": "oklch(14.5% 0 0)",
-  "--color-muted-foreground": "oklch(55.6% 0 0)",
-  "--color-card": "#ffffff",
-  "--color-border": "oklch(92.2% 0 0)",
-  "--belt": "color-mix(in oklab, oklch(14.5% 0 0) 78%, #ffffff)",
-  "--belt-side": "color-mix(in oklab, oklch(14.5% 0 0) 92%, #ffffff)",
-  "--rail": "color-mix(in oklab, oklch(55.6% 0 0) 45%, #ffffff)",
-  "--island": "color-mix(in oklab, oklch(55.6% 0 0) 16%, #ffffff)",
-  "--island-low": "color-mix(in oklab, oklch(55.6% 0 0) 27%, #ffffff)",
-  "--island-wall": "color-mix(in oklab, oklch(55.6% 0 0) 42%, #ffffff)",
+  "--background": "41 45% 92%",
+  "--foreground": "40 14% 8%",
+  "--card": "41 45% 94%",
+  "--card-foreground": "40 14% 8%",
+  "--muted-foreground": "40 9% 36%",
+  "--border": "40 12% 78%",
+  "--ring": "88 29% 27%",
+  "--chart-1": "41 40% 84%",
+  "--chart-2": "88 25% 60%",
+  "--chart-3": "88 29% 34%",
+  "--chart-4": "18 50% 50%",
+  "--chart-5": "40 12% 35%",
+  "--color-background": "#F4EEE1",
+  "--color-foreground": "#191712",
+  "--color-muted-foreground": "#6F685B",
+  "--color-card": "#F4EEE1",
+  "--color-border": "#D8CDB8",
 };
 
 /** The house menu. Rendered instantly, then replaced by the live API menu. */
@@ -252,26 +245,26 @@ function DishDialog({ dish, onClose, onAdd }) {
           aria-modal="true"
           aria-labelledby="dish-dialog-title"
         >
-          <div className="absolute inset-0 bg-ink/85 backdrop-blur-md" onClick={onClose} />
+          <div className="absolute inset-0 bg-ink/60 backdrop-blur-sm" onClick={onClose} />
           <motion.div
-            initial={{ y: 40, opacity: 0, scale: 0.98 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 24, opacity: 0, scale: 0.99 }}
+            initial={{ y: 40, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 24, opacity: 0 }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="relative max-h-[92svh] w-full max-w-3xl overflow-y-auto border border-line bg-coal shadow-[0_60px_140px_-50px_rgba(0,0,0,1)] sm:rounded-2xl"
+            className="relative max-h-[92svh] w-full max-w-3xl overflow-y-auto bg-paper shadow-[0_60px_140px_-50px_rgba(25,23,18,0.6)]"
           >
             <button
               ref={closeRef}
               type="button"
               onClick={onClose}
               aria-label="Close dish details"
-              className="absolute right-4 top-4 z-10 inline-flex size-10 items-center justify-center rounded-full border border-line bg-ink/70 text-cream/80 backdrop-blur-md transition-colors hover:border-gold/60 hover:text-gold-light"
+              className="absolute right-4 top-4 z-10 inline-flex size-9 items-center justify-center bg-paper/90 text-ink transition-colors hover:text-rust"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
 
             <div className="grid sm:grid-cols-2">
-              <div className="relative h-56 overflow-hidden sm:h-full">
+              <div className="relative h-56 overflow-hidden bg-paper-2 sm:h-full">
                 <ResponsiveImage
                   src={dish.image}
                   alt={dish.imageAlt || dish.name}
@@ -279,28 +272,32 @@ function DishDialog({ dish, onClose, onAdd }) {
                   className="size-full object-cover"
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-coal/70 via-transparent to-transparent sm:bg-gradient-to-r" />
               </div>
 
               <div className="p-6 sm:p-8">
-                <p className="text-[9px] uppercase tracking-[0.32em] text-gold/80">{dish.category}</p>
-                <h3 id="dish-dialog-title" className="mt-3 font-serif text-3xl font-light text-cream">
+                <p className="label text-rust">{dish.category}</p>
+                <h3
+                  id="dish-dialog-title"
+                  className="mt-3 font-serif text-[1.9rem] font-light leading-tight text-ink"
+                >
                   {dish.name}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-sand">{dish.description}</p>
+                <p className="mt-3 text-[13.5px] leading-[1.7] text-stone">{dish.description}</p>
 
-                <p className="mt-6 font-serif text-3xl text-gold-light">{dish.price}</p>
+                <p className="mt-5 border-t border-ink/15 pt-4 font-serif text-3xl text-ink">
+                  {dish.price}
+                </p>
 
-                <ul className="mt-6 space-y-2.5">
+                <ul className="mt-5 space-y-2">
                   {dish.details.map((detail) => (
-                    <li key={detail} className="flex items-start gap-2.5 text-[13px] text-cream/75">
-                      <Check className="mt-0.5 size-3.5 shrink-0 text-gold" aria-hidden="true" />
+                    <li key={detail} className="flex items-start gap-2.5 text-[12.5px] text-stone">
+                      <Check className="mt-0.5 size-3.5 shrink-0 text-olive" aria-hidden="true" />
                       {detail}
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-8 flex flex-col gap-2.5">
+                <div className="mt-7 flex flex-col gap-2">
                   <button
                     type="button"
                     onClick={() => {
@@ -316,7 +313,7 @@ function DishDialog({ dish, onClose, onAdd }) {
                     Reserve a Table
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </a>
-                  <p className="text-center text-[11px] text-sand/60">
+                  <p className="mt-1 text-center text-[11px] leading-relaxed text-stone-soft">
                     Allergies? Tell us when you book — we adapt every plate.
                   </p>
                 </div>
@@ -334,20 +331,20 @@ function DishRow({ dish, index, onOpen, onAdd }) {
     <motion.article
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.025, 0.25), ease: EASE }}
-      className="group relative -mx-3 flex min-w-0 items-center gap-4 rounded-lg border-b border-line/50 px-3 py-3.5 transition-colors duration-300 hover:bg-coal/45"
+      transition={{ duration: 0.4, delay: Math.min(index * 0.02, 0.2), ease: EASE }}
+      className="group relative flex min-w-0 items-center gap-4 border-b border-ink/10 py-3.5 transition-colors duration-300 hover:bg-paper-2/60"
     >
       <button
         type="button"
         onClick={() => onOpen(dish)}
-        className="flex min-w-0 flex-1 items-center gap-4 text-left outline-none"
+        className="flex min-w-0 flex-1 items-center gap-4 px-1 text-left outline-none"
         aria-label={`${dish.name}, ${dish.price}. View details.`}
       >
-        <span className="relative size-14 shrink-0 overflow-hidden rounded-md border border-line/60 bg-coal sm:size-16">
+        <span className="relative size-12 shrink-0 overflow-hidden bg-paper-2 sm:size-14">
           <ResponsiveImage
             src={dish.image}
             alt={dish.imageAlt || dish.name}
-            sizes="64px"
+            sizes="56px"
             loading="lazy"
             decoding="async"
             width="160"
@@ -357,24 +354,24 @@ function DishRow({ dish, index, onOpen, onAdd }) {
         </span>
 
         <span className="min-w-0 flex-1">
-          <span className="flex items-baseline gap-3">
-            <span className="truncate font-serif text-[1.05rem] leading-snug text-cream transition-colors duration-300 group-hover:text-gold-light sm:text-lg">
+          <span className="flex items-baseline gap-2.5">
+            <span className="line-clamp-2 font-serif text-[1rem] leading-snug text-ink transition-colors duration-300 group-hover:text-rust sm:text-[1.1rem]">
               {dish.name}
             </span>
             {dish.tag && (
-              <span className="hidden shrink-0 text-[8px] uppercase tracking-[0.2em] text-gold/80 sm:inline">
+              <span className="hidden shrink-0 text-[8px] uppercase tracking-[0.18em] text-rust sm:inline">
                 {dish.tag}
               </span>
             )}
             <span
-              className="mx-1 hidden flex-1 translate-y-[-3px] border-t border-dotted border-line/50 sm:block"
+              className="mx-1 hidden flex-1 translate-y-[-3px] border-t border-dotted border-ink/25 sm:block"
               aria-hidden="true"
             />
-            <span className="shrink-0 font-serif text-[1.05rem] tabular-nums text-gold-light">
+            <span className="ml-auto shrink-0 font-serif text-[1rem] tabular-nums text-ink sm:ml-0 sm:text-[1.05rem]">
               {dish.price}
             </span>
           </span>
-          <span className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-sand/80">
+          <span className="mt-1 line-clamp-2 block text-[12px] leading-relaxed text-stone-soft">
             {dish.description}
           </span>
         </span>
@@ -384,7 +381,7 @@ function DishRow({ dish, index, onOpen, onAdd }) {
         type="button"
         onClick={() => onAdd(dish)}
         aria-label={`Add ${dish.name} to your order`}
-        className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-line/70 text-sand/70 transition-all duration-300 hover:border-gold/60 hover:text-gold-light focus-visible:border-gold/60 focus-visible:text-gold-light lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100"
+        className="inline-flex size-9 shrink-0 items-center justify-center border border-ink/20 text-stone transition-all duration-300 hover:border-rust hover:bg-rust hover:text-paper focus-visible:border-rust sm:size-8 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100"
       >
         <Plus className="size-3.5" aria-hidden="true" />
       </button>
@@ -496,30 +493,26 @@ export function Menu() {
     <section
       id="menu"
       aria-labelledby="menu-heading"
-      className="relative scroll-mt-24 overflow-hidden border-t border-line/60 bg-ink py-20 lg:py-28"
+      className="relative scroll-mt-20 overflow-hidden bg-paper py-20 lg:py-28"
     >
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute left-1/2 top-0 h-px w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
-      </div>
-
       <div className="section-shell relative">
         <SectionHeading
           id="menu-heading"
+          index="01"
           eyebrow="The Menu"
           title={
             <>
-              Cooked over fire,
-              <br />
+              Cooked over fire,{" "}
+              <br className="hidden sm:block" />
               served with intent.
             </>
           }
-          copy="One grill, nothing frozen. Pick a plate from the belt or browse the full card below."
+          copy="One grill, nothing frozen. Pick a plate from the belt, or read the full card the way you would at the table."
         />
       </div>
 
-      {/* Kaiten belt — full-bleed light band, composed like the reference: a 24rem
-          text column beside a belt that fills the rest of a 1280px stage. */}
-      <Reveal delay={0.1} className="mt-12 lg:mt-14">
+      {/* Kaiten belt — full-bleed light band, kept as its own stage. */}
+      <Reveal delay={0.1} className="mt-12 border-y border-ink/12 lg:mt-14">
         <SushiConveyorMenu
           items={beltDishes}
           eyebrow="The belt · tonight's cuts"
@@ -531,7 +524,7 @@ export function Menu() {
           action={
             <a
               href="#full-card"
-              className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="inline-flex items-center gap-2 bg-foreground px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.14em] text-background outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               See the full menu
               <ArrowRight className="size-4" aria-hidden="true" />
@@ -559,9 +552,9 @@ export function Menu() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               role="status"
-              className="mx-auto mt-4 flex max-w-md items-center justify-center gap-2 rounded-full border border-line bg-coal/80 px-4 py-2 text-center text-[11px] tracking-wide text-cream/85"
+              className="mx-auto mt-4 flex max-w-md items-center justify-center gap-2 border border-ink/20 bg-paper-2 px-4 py-2 text-center text-[11px] tracking-wide text-ink"
             >
-              <Check className="size-3.5 text-gold" aria-hidden="true" />
+              <Check className="size-3.5 text-olive" aria-hidden="true" />
               {toast}
             </motion.p>
           )}
@@ -569,58 +562,53 @@ export function Menu() {
 
         {/* Featured cut */}
         <Reveal className="mt-16 lg:mt-24">
-          <div className="grid overflow-hidden rounded-2xl border border-line bg-coal/40 lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="relative min-h-[18rem] overflow-hidden lg:min-h-[26rem]">
-              <ResponsiveImage
-                src={featuredDish.image}
-                alt={featuredDish.imageAlt || "Tomahawk ribeye sliced to reveal a medium-rare centre"}
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                loading="lazy"
-                decoding="async"
-                className="size-full object-cover transition-transform duration-[1400ms] ease-silk hover:scale-[1.04]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-coal/40" />
-              <span className="absolute left-5 top-5 rounded-full border border-gold/40 bg-ink/70 px-3 py-1.5 text-[9px] uppercase tracking-[0.28em] text-gold-light backdrop-blur-sm">
-                Chef&rsquo;s cut · limited nightly
-              </span>
+          <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-16">
+            <div>
+              <div className="relative aspect-[4/5] overflow-hidden bg-paper-2">
+                <ResponsiveImage
+                  src={featuredDish.image}
+                  alt={featuredDish.imageAlt || "Tomahawk ribeye sliced to reveal a medium-rare centre"}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  loading="lazy"
+                  decoding="async"
+                  className="size-full object-cover transition-transform duration-[1400ms] ease-silk hover:scale-[1.03]"
+                />
+              </div>
+              <div className="mt-3 flex items-baseline justify-between gap-4 text-[9px] uppercase tracking-[0.2em] text-stone-soft">
+                <span>No. 01 · The signature</span>
+                <span>32 oz · for two</span>
+              </div>
             </div>
 
-            <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-              <p className="eyebrow">
-                <span className="gold-rule" aria-hidden="true" />
-                The signature
-              </p>
-              <h3 className="mt-4 font-serif text-3xl font-light leading-tight text-cream sm:text-[2.6rem]">
+            <div>
+              <p className="label text-rust">Chef&rsquo;s cut · limited nightly</p>
+              <h3 className="display mt-4 text-[2.3rem] sm:text-[3rem]">
                 Dry-Aged
                 <br />
-                <span className="italic text-gold-light">Tomahawk for Two</span>
+                Tomahawk
               </h3>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-sand">
-                Thirty-two ounces of bone-in ribeye, rested for twenty-eight days, seared hard over
-                white oak and carved beside the table. Served with bone marrow butter and charred
-                spring onions.
+              <p className="mt-5 max-w-md text-[14.5px] leading-[1.75] text-stone">
+                Thirty-two ounces of bone-in ribeye, rested twenty-eight days in our salt room, seared
+                hard over white oak and carved beside the table. Bone marrow butter, charred spring
+                onions, and nothing else asking for attention.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.2em] text-sand/65">
-                <span>32 oz</span>
-                <span className="size-1 rotate-45 bg-gold/50" aria-hidden="true" />
-                <span>45 min over oak</span>
-                <span className="size-1 rotate-45 bg-gold/50" aria-hidden="true" />
-                <span>Carved tableside</span>
+              <div className="mt-7 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-ink/15 pt-5">
+                <span className="font-serif text-[2.4rem] leading-none text-ink">
+                  {featuredDish.price}
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.2em] text-stone-soft">
+                  per cut · serves two
+                </span>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-5">
-                <span className="font-serif text-4xl text-cream">{featuredDish.price}</span>
+              <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center">
                 <a href="#reserve" className="btn-gold">
                   Reserve for Two
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </a>
-                <button
-                  type="button"
-                  onClick={() => setOpenDish(featuredDish)}
-                  className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.24em] text-cream/60 transition-colors hover:text-gold-light"
-                >
-                  Details
+                <button type="button" onClick={() => setOpenDish(featuredDish)} className="btn-ghost">
+                  Full details
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
                 </button>
               </div>
@@ -631,25 +619,29 @@ export function Menu() {
         {/* Filters */}
         <div
           id="full-card"
-          className="mt-16 flex scroll-mt-28 flex-col gap-6 border-t border-line/60 pt-10 sm:mt-20 lg:flex-row lg:items-end lg:justify-between"
+          className="mt-16 flex scroll-mt-24 flex-col gap-5 border-t border-ink/15 pt-8 sm:mt-20 lg:flex-row lg:items-end lg:justify-between"
         >
           <Reveal>
-            <p className="font-serif text-2xl font-light text-cream sm:text-3xl">The full card</p>
-            <p className="mt-1.5 text-[12px] uppercase tracking-[0.22em] text-sand/60" aria-live="polite">
+            <h3 className="font-serif text-[1.7rem] font-light leading-none text-ink sm:text-[2rem]">
+              The full card
+            </h3>
+            <p
+              className="mt-2.5 text-[9.5px] uppercase tracking-[0.22em] text-stone-soft"
+              aria-live="polite"
+            >
               {filtered.length} {filtered.length === 1 ? "plate" : "plates"}
               {category !== "All" ? ` · ${category}` : ""}
+              {menuState === "loading" && " · syncing"}
+              {menuState === "fallback" && " · house menu"}
             </p>
-            {menuState !== "live" && (
-              <p className="mt-1 text-[9px] uppercase tracking-[0.26em] text-sand/40">
-                {menuState === "loading"
-                  ? "Syncing tonight's menu…"
-                  : "House menu · live menu unavailable"}
-              </p>
-            )}
           </Reveal>
 
-          <Reveal delay={0.1} className="relative">
-            <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Filter the menu">
+          <Reveal delay={0.08}>
+            <div
+              className="flex flex-wrap gap-x-5 gap-y-3 pb-1"
+              role="group"
+              aria-label="Filter the menu"
+            >
               {allCategories.map((item) => {
                 const selected = item === category;
                 return (
@@ -658,30 +650,24 @@ export function Menu() {
                     type="button"
                     onClick={() => setCategory(item)}
                     aria-pressed={selected}
-                    className={`relative isolate shrink-0 rounded-full border px-4 py-2 text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 ${
-                      selected
-                        ? "border-gold/60 text-ink"
-                        : "border-line/70 text-cream/60 hover:border-gold/40 hover:text-cream"
+                    className={`relative shrink-0 pb-2 text-[10px] uppercase tracking-[0.18em] transition-colors duration-300 ${
+                      selected ? "text-ink" : "text-stone hover:text-rust"
                     }`}
                   >
-                    {selected && (
-                      <motion.span
-                        layoutId="menu-filter-pill"
-                        transition={{ duration: reduce ? 0 : 0.4, ease: EASE }}
-                        className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-gold-light to-gold"
-                      />
-                    )}
-                    <span className="relative">{item}</span>
+                    {item}
+                    <span className="absolute inset-x-0 bottom-0 h-px overflow-hidden" aria-hidden="true">
+                      {selected && (
+                        <motion.span
+                          layoutId="menu-filter-rule"
+                          transition={{ duration: reduce ? 0 : 0.35, ease: EASE }}
+                          className="block h-px w-full bg-rust"
+                        />
+                      )}
+                    </span>
                   </button>
                 );
               })}
             </div>
-            {/* The category rail scrolls horizontally on phones; this fade keeps
-                the cut-off chip reading as "more to the right". */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-ink to-transparent lg:hidden"
-            />
           </Reveal>
         </div>
 
@@ -692,28 +678,28 @@ export function Menu() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: EASE }}
-          className="mt-12"
+          className="mt-10"
         >
           {grouped.map((group, groupIndex) => (
             <div
               key={group.name}
-              className="grid gap-y-4 border-t border-line/60 py-7 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-x-14 lg:py-9"
+              className="grid gap-y-3 border-t border-ink/15 py-7 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-x-12 lg:py-9"
             >
               <div className="flex items-baseline justify-between gap-3 lg:block">
                 <div>
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-gold/60">
+                  <p className="font-mono text-[9.5px] tracking-[0.2em] text-rust">
                     {String(groupIndex + 1).padStart(2, "0")}
                   </p>
-                  <h3 className="mt-1.5 font-serif text-2xl font-light leading-tight text-cream">
+                  <h4 className="mt-1.5 font-serif text-[1.45rem] font-light leading-tight text-ink">
                     {group.name}
-                  </h3>
+                  </h4>
                 </div>
-                <p className="text-[9px] uppercase tracking-[0.26em] text-sand/45 lg:mt-2">
+                <p className="text-[9px] uppercase tracking-[0.22em] text-stone-soft lg:mt-2">
                   {group.items.length} {group.items.length === 1 ? "plate" : "plates"}
                 </p>
               </div>
 
-              <div className="grid min-w-0 gap-x-12 xl:grid-cols-2">
+              <div className="grid min-w-0 gap-x-10 xl:grid-cols-2">
                 {group.items.map((dish, i) => (
                   <DishRow key={dish.id} dish={dish} index={i} onOpen={setOpenDish} onAdd={handleAdd} />
                 ))}
@@ -722,13 +708,13 @@ export function Menu() {
           ))}
         </motion.div>
 
-        <Reveal className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-line/60 pt-7 sm:flex-row">
-          <p className="text-[11px] leading-relaxed text-sand/60">
+        <Reveal className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-ink/15 pt-6 sm:flex-row sm:items-center">
+          <p className="text-[11px] leading-relaxed text-stone-soft">
             Prices exclude tax and service. Dietary adaptations with 24 hours&rsquo; notice.
           </p>
           <a
             href="#reserve"
-            className="group inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.26em] text-gold-light transition-colors hover:text-cream"
+            className="group inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-rust transition-colors hover:text-rust-deep"
           >
             Book your table
             <ArrowRight

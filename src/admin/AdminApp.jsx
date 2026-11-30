@@ -103,7 +103,7 @@ function AdminLogin({ onSignedIn }) {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-ink px-5 py-16">
+    <div className="form-inverse flex min-h-screen items-center justify-center bg-ink px-5 py-16">
       <div className="w-full max-w-sm">
         <a href="/" className="mb-8 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-sand/60 transition-colors hover:text-cream">
           <ArrowLeft className="size-3.5" aria-hidden="true" />
@@ -743,7 +743,7 @@ export default function AdminApp() {
   };
 
   return (
-    <div className="min-h-screen bg-ink text-cream">
+    <div className="form-inverse min-h-screen bg-ink text-cream">
       <header className="sticky top-0 z-40 border-b border-line bg-ink/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-7">
           <div className="flex items-center gap-3">

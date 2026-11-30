@@ -138,35 +138,31 @@ export function Reservation() {
     <section
       id="reserve"
       aria-labelledby="reserve-heading"
-      className="relative scroll-mt-24 overflow-hidden border-t border-line/60 bg-coal py-20 lg:py-28"
+      className="relative scroll-mt-20 overflow-hidden bg-paper py-20 lg:py-28"
     >
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
-      </div>
-
-      <div className="section-shell relative grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div className="section-shell relative grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
         {/* Details */}
         <div>
-          <Reveal>
-            <p className="eyebrow">
-              <span className="gold-rule" aria-hidden="true" />
-              Reservations
+                    <Reveal>
+            <p className="label flex-wrap text-stone-soft">
+              <span className="text-rust">07</span>
+              <span aria-hidden="true" className="h-px w-6 bg-ink/25" />
+              <span>Reservations</span>
             </p>
             <h2
               id="reserve-heading"
-              className="mt-5 font-serif text-[2.15rem] font-light leading-[1.06] text-cream sm:text-5xl"
+              className="display mt-7 text-[2.6rem] sm:text-[3.3rem] lg:text-[3.7rem]"
             >
               Your table,
-              <br />
-              waiting.
+              <br /> waiting.
             </h2>
-            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-sand">
+            <p className="mt-5 max-w-sm text-[14.5px] leading-[1.75] text-stone">
               We hold every table for fifteen minutes. For parties of seven or more, our team will
               call to arrange the Library room.
             </p>
           </Reveal>
 
-          <Reveal delay={0.12} className="mt-9 space-y-4">
+          <Reveal delay={0.12} className="mt-9 border-t border-ink/15">
             {[
               { icon: Clock, title: "Hours", copy: "Tue – Sun · 5:00 PM – 11:30 PM\nMonday closed" },
               { icon: MapPin, title: "Find us", copy: "1428 Hudson Street\nNew York, NY 10013" },
@@ -174,18 +170,23 @@ export function Reservation() {
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="flex gap-4 border-b border-line/60 pb-4">
-                  <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-line text-gold/80">
-                    <Icon className="size-3.5" aria-hidden="true" />
+                <div key={item.title} className="flex gap-4 border-b border-ink/15 py-4">
+                  <span className="mt-0.5 text-rust">
+                    <Icon className="size-4" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-[9px] uppercase tracking-[0.28em] text-sand/70">{item.title}</p>
+                    <p className="text-[9px] uppercase tracking-[0.22em] text-stone-soft">{item.title}</p>
                     {item.href ? (
-                      <a href={item.href} className="mt-1 block text-sm text-cream/90 transition-colors hover:text-gold-light">
+                      <a
+                        href={item.href}
+                        className="mt-1 inline-block font-serif text-[1.15rem] text-ink transition-colors hover:text-rust"
+                      >
                         {item.copy}
                       </a>
                     ) : (
-                      <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-cream/85">{item.copy}</p>
+                      <p className="mt-1 whitespace-pre-line text-[13px] leading-relaxed text-stone">
+                        {item.copy}
+                      </p>
                     )}
                   </div>
                 </div>
@@ -193,11 +194,14 @@ export function Reservation() {
             })}
           </Reveal>
 
-          <Reveal delay={0.18} className="mt-6 rounded-xl border border-line/70 bg-ink/40 p-5">
-            <p className="text-[9px] uppercase tracking-[0.28em] text-gold/80">Private dining</p>
-            <p className="mt-2 text-[13px] leading-relaxed text-sand/80">
+          <Reveal delay={0.18} className="mt-6 border-l-2 border-rust pl-5">
+            <p className="text-[9px] uppercase tracking-[0.22em] text-rust">Private dining</p>
+            <p className="mt-2 text-[12.5px] leading-[1.7] text-stone">
               The Library room seats up to 40 with a dedicated captain and sommelier. Ask for
-              <a href="mailto:reservations@savora.com" className="mx-1 text-cream underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold-light">
+              <a
+                href="mailto:reservations@savora.com"
+                className="mx-1 text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:text-rust"
+              >
                 reservations@savora.com
               </a>
               and we&rsquo;ll send the room pack.
@@ -207,7 +211,7 @@ export function Reservation() {
 
         {/* Form */}
         <Reveal delay={0.08}>
-          <div className="relative rounded-2xl border border-line bg-ink/60 p-6 backdrop-blur-sm sm:p-9">
+          <div className="form-inverse relative bg-ink p-6 sm:p-9 lg:p-10">
             <AnimatePresence mode="wait">
               {submitted ? (
                 <motion.div
@@ -219,16 +223,16 @@ export function Reservation() {
                   className="flex min-h-[26rem] flex-col items-center justify-center text-center"
                   role="status"
                 >
-                  <span className="inline-flex size-14 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold-light">
-                    <Check className="size-6" aria-hidden="true" />
+                  <span className="inline-flex size-12 items-center justify-center border border-rust-light/50 text-rust-light">
+                    <Check className="size-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-6 font-serif text-3xl font-light text-cream">Table requested</h3>
-                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-sand">
+                  <h3 className="mt-6 font-serif text-[2rem] font-light text-cream">Table requested</h3>
+                  <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-cream/70">
                     Thank you, {submitted.name.split(" ")[0]}. We&rsquo;ve noted your request and will
                     confirm by email within the hour.
                   </p>
 
-                  <dl className="mt-7 w-full max-w-sm divide-y divide-line/60 border-y border-line/60 text-left">
+                  <dl className="mt-7 w-full max-w-sm divide-y divide-cream/15 border-y border-cream/15 text-left">
                     {[
                       { icon: CalendarCheck, label: "Date", value: prettyDate },
                       { icon: Clock, label: "Seating", value: submitted.time },
@@ -237,22 +241,22 @@ export function Reservation() {
                       const Icon = row.icon;
                       return (
                         <div key={row.label} className="flex items-center justify-between gap-4 py-3">
-                          <dt className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-sand/60">
-                            <Icon className="size-3.5 text-gold/70" aria-hidden="true" />
+                          <dt className="inline-flex items-center gap-2 text-[9.5px] uppercase tracking-[0.2em] text-cream/55">
+                            <Icon className="size-3.5 text-rust-light/80" aria-hidden="true" />
                             {row.label}
                           </dt>
-                          <dd className="text-sm text-cream/90">{row.value}</dd>
+                          <dd className="text-[13px] text-cream/90">{row.value}</dd>
                         </div>
                       );
                     })}
                   </dl>
 
-                  <p className="mt-5 text-[11px] text-sand/60">
+                  <p className="mt-5 text-[11px] text-cream/50">
                     We&rsquo;ll confirm by email at {submitted.email} within the hour.
                   </p>
 
                   {submitted.code && (
-                    <p className="mt-3 text-[10px] uppercase tracking-[0.24em] text-gold/80">
+                    <p className="mt-3 text-[9.5px] uppercase tracking-[0.22em] text-rust-light">
                       Reference{" "}
                       <span className="ml-1 font-mono text-xs normal-case tracking-normal text-cream/90">
                         {submitted.code}
@@ -260,7 +264,7 @@ export function Reservation() {
                     </p>
                   )}
 
-                  <button type="button" onClick={reset} className="btn-ghost mt-7">
+                  <button type="button" onClick={reset} className="btn-ghost-light mt-7">
                     Make another reservation
                   </button>
                 </motion.div>
@@ -276,9 +280,9 @@ export function Reservation() {
                   transition={{ duration: 0.35 }}
                   className="space-y-5"
                 >
-                  <div className="flex items-center justify-between">
-                    <p className="text-[9px] uppercase tracking-[0.3em] text-sand/60">Book a table</p>
-                    <p className="text-[9px] uppercase tracking-[0.3em] text-sand/40">5 min</p>
+                  <div className="flex items-center justify-between border-b border-cream/15 pb-4">
+                    <p className="text-[9.5px] uppercase tracking-[0.24em] text-cream/70">Book a table</p>
+                    <p className="text-[9px] uppercase tracking-[0.22em] text-cream/40">≈ 5 minutes</p>
                   </div>
 
                   <div className="grid gap-5 sm:grid-cols-2">
@@ -291,7 +295,7 @@ export function Reservation() {
                         name="name"
                         type="text"
                         autoComplete="name"
-                        placeholder="Alex Morgan"
+                        placeholder="Your full name"
                         value={values.name}
                         onChange={update("name")}
                         aria-invalid={Boolean(errors.name)}
@@ -299,7 +303,7 @@ export function Reservation() {
                         className={`field ${errors.name ? "border-destructive/70" : ""}`}
                       />
                       {errors.name && (
-                        <p id="res-name-error" className="mt-1.5 text-[11px] text-destructive">
+                        <p id="res-name-error" className="mt-1.5 text-[11px] text-rust-light">
                           {errors.name}
                         </p>
                       )}
@@ -314,7 +318,7 @@ export function Reservation() {
                         name="email"
                         type="email"
                         autoComplete="email"
-                        placeholder="alex@example.com"
+                        placeholder="you@example.com"
                         value={values.email}
                         onChange={update("email")}
                         aria-invalid={Boolean(errors.email)}
@@ -322,7 +326,7 @@ export function Reservation() {
                         className={`field ${errors.email ? "border-destructive/70" : ""}`}
                       />
                       {errors.email && (
-                        <p id="res-email-error" className="mt-1.5 text-[11px] text-destructive">
+                        <p id="res-email-error" className="mt-1.5 text-[11px] text-rust-light">
                           {errors.email}
                         </p>
                       )}
@@ -332,14 +336,14 @@ export function Reservation() {
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label htmlFor="res-phone" className="field-label">
-                        Phone <span className="normal-case tracking-normal text-sand/40">(optional)</span>
+                        Phone <span className="normal-case tracking-normal text-cream/35">(optional)</span>
                       </label>
                       <input
                         id="res-phone"
                         name="phone"
                         type="tel"
                         autoComplete="tel"
-                        placeholder="(212) 555-0184"
+                        placeholder="(212) 000-0000"
                         value={values.phone}
                         onChange={update("phone")}
                         aria-invalid={Boolean(errors.phone)}
@@ -347,7 +351,7 @@ export function Reservation() {
                         className={`field ${errors.phone ? "border-destructive/70" : ""}`}
                       />
                       {errors.phone && (
-                        <p id="res-phone-error" className="mt-1.5 text-[11px] text-destructive">
+                        <p id="res-phone-error" className="mt-1.5 text-[11px] text-rust-light">
                           {errors.phone}
                         </p>
                       )}
@@ -394,7 +398,7 @@ export function Reservation() {
                         className={`field [color-scheme:dark] ${errors.date ? "border-destructive/70" : ""}`}
                       />
                       {errors.date && (
-                        <p id="res-date-error" className="mt-1.5 text-[11px] text-destructive">
+                        <p id="res-date-error" className="mt-1.5 text-[11px] text-rust-light">
                           {errors.date}
                         </p>
                       )}
@@ -429,7 +433,7 @@ export function Reservation() {
                         ))}
                       </select>
                       {errors.time && (
-                        <p id="res-time-error" className="mt-1.5 text-[11px] text-destructive">
+                        <p id="res-time-error" className="mt-1.5 text-[11px] text-rust-light">
                           {errors.time}
                         </p>
                       )}
@@ -462,7 +466,7 @@ export function Reservation() {
 
                     <div>
                       <label htmlFor="res-notes" className="field-label">
-                        Notes <span className="normal-case tracking-normal text-sand/40">(optional)</span>
+                        Notes <span className="normal-case tracking-normal text-cream/35">(optional)</span>
                       </label>
                       <input
                         id="res-notes"
@@ -479,7 +483,7 @@ export function Reservation() {
                   {formError && (
                     <p
                       role="alert"
-                      className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-[12px] leading-relaxed text-destructive"
+                      className="border-l-2 border-destructive bg-destructive/15 px-3 py-2 text-[12px] leading-relaxed text-rust-light"
                     >
                       {formError}
                     </p>
@@ -495,7 +499,7 @@ export function Reservation() {
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </button>
 
-                  <p className="text-center text-[10px] leading-relaxed text-sand/55">
+                  <p className="text-center text-[10px] leading-relaxed text-cream/45">
                     This is a request, not a confirmed booking. We reply within the hour during
                     service.
                   </p>

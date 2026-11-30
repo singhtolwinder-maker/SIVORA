@@ -4,74 +4,81 @@
 
 :root {
   /* ---------------------------------------------------------------
-     SAVORA palette
+     SAVORA — Modern American Contemporary
+     Warm ivory stock, charcoal ink, botanical olive, burnt rust.
   ---------------------------------------------------------------- */
-  --ink: #11110f;
-  --coal: #191916;
-  --cream: #f4efe6;
-  --muted-gold: #c6a46a;
-  --accent-gold: #d9b77a;
-  --text: #f5f0e8;
-  --text-soft: #a9a399;
-  --line: rgba(198, 164, 106, 0.22);
+  --paper: #f4eee1;
+  --paper-2: #eae1d0;
+  --paper-3: #ded3bd;
+  --ink: #191712;
+  --ink-2: #23201a;
+  --body: #4a463d;
+  --muted: #6f685b;
+  --olive: #4b5a32;
+  --olive-light: #6b7d4b;
+  --olive-deep: #333f1d;
+  --rust: #ae512e;
+  --rust-light: #c86a44;
+  --rust-deep: #873c1e;
+  --hair: rgba(25, 23, 18, 0.14);
+  --hair-light: rgba(244, 238, 225, 0.2);
 
   /* Semantic tokens (HSL triplets consumed by tailwind.config.js) */
-  --background: 60 6% 6%;
-  --foreground: 40 33% 93%;
+  --background: 41 45% 92%;
+  --foreground: 40 14% 8%;
 
-  --card: 60 5% 10%;
-  --card-foreground: 40 33% 93%;
+  --card: 41 45% 92%;
+  --card-foreground: 40 14% 8%;
 
-  --popover: 60 5% 8%;
-  --popover-foreground: 40 33% 93%;
+  --popover: 41 45% 94%;
+  --popover-foreground: 40 14% 8%;
 
-  --primary: 38 35% 60%;
-  --primary-foreground: 60 6% 6%;
+  --primary: 88 29% 27%;
+  --primary-foreground: 41 45% 92%;
 
-  --secondary: 60 4% 14%;
-  --secondary-foreground: 40 33% 93%;
+  --secondary: 40 32% 86%;
+  --secondary-foreground: 40 14% 10%;
 
-  --muted: 60 4% 13%;
-  --muted-foreground: 40 6% 63%;
+  --muted: 40 30% 88%;
+  --muted-foreground: 40 9% 36%;
 
-  --accent: 40 20% 16%;
-  --accent-foreground: 38 53% 66%;
+  --accent: 18 58% 43%;
+  --accent-foreground: 41 45% 92%;
 
-  --destructive: 6 62% 52%;
+  --destructive: 6 62% 42%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 40 10% 25%;
-  --input: 40 10% 25%;
-  --ring: 38 46% 59%;
+  --border: 40 12% 76%;
+  --input: 40 12% 76%;
+  --ring: 88 29% 27%;
 
-  /* Price tiers — cream through deep bronze */
-  --chart-1: 40 45% 85%;
-  --chart-2: 38 53% 66%;
-  --chart-3: 37 46% 59%;
-  --chart-4: 35 34% 49%;
-  --chart-5: 35 38% 36%;
+  --chart-1: 41 40% 84%;
+  --chart-2: 88 25% 55%;
+  --chart-3: 88 29% 38%;
+  --chart-4: 18 45% 47%;
+  --chart-5: 40 12% 30%;
 
   /* Plain values read by the conveyor's color-mix() shading */
-  --color-background: #11110f;
-  --color-foreground: #f5f0e8;
-  --color-muted-foreground: #a9a399;
-  --color-card: #191916;
-  --color-border: #3a352c;
+  --color-background: #f4eee1;
+  --color-foreground: #191712;
+  --color-muted-foreground: #6f685b;
+  --color-card: #f4eee1;
+  --color-border: #d8cdb8;
 
   /* ---------------------------------------------------------------
      Type
   ---------------------------------------------------------------- */
   --sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
-  --heading: "Newsreader", Georgia, serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --heading: "Fraunces", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 
-  color-scheme: dark;
+  color-scheme: light;
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.6;
-  letter-spacing: 0.01em;
-  color: var(--text);
-  background: var(--ink);
+  letter-spacing: 0.005em;
+  color: var(--body);
+  background: var(--paper);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -80,21 +87,21 @@
 
 @media (max-width: 1024px) {
   :root {
-    font-size: 15px;
+    font-size: 15.5px;
   }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
     margin: 0;
-    background: var(--ink);
-    color: var(--text);
+    background: var(--paper);
+    color: var(--body);
     overflow-x: hidden;
     font-feature-settings: "ss01", "cv11";
   }
@@ -113,7 +120,7 @@
   h1, h2, h3, h4, h5, h6 {
     margin: 0;
     font-weight: inherit;
-    line-height: 1.06;
+    line-height: 1.04;
     text-wrap: balance;
   }
 
@@ -141,12 +148,12 @@
   }
 
   ::selection {
-    background: var(--muted-gold);
-    color: var(--ink);
+    background: var(--rust);
+    color: var(--paper);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-gold);
+    outline: 2px solid var(--rust);
     outline-offset: 3px;
   }
 
@@ -156,17 +163,17 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--ink);
+    background: var(--paper);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #3a352c;
+    background: #c9bda6;
     border-radius: 999px;
-    border: 2px solid var(--ink);
+    border: 2px solid var(--paper);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--muted-gold);
+    background: var(--rust);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -183,7 +190,7 @@
 
 @layer components {
   .section-shell {
-    @apply relative mx-auto w-full max-w-7xl px-5 sm:px-7 lg:px-10;
+    @apply relative mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
   }
 
   /* Keyboard users land here first: it stays off-screen until it has focus. */
@@ -194,15 +201,15 @@
     z-index: 200;
     display: inline-flex;
     align-items: center;
-    border-radius: 9999px;
-    border: 1px solid rgba(198, 164, 106, 0.6);
+    border-radius: 2px;
+    border: 1px solid var(--ink);
     background: var(--ink);
     padding: 0.75rem 1.25rem;
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--cream);
+    color: var(--paper);
     transform: translateY(-250%);
     transition: transform 180ms ease;
   }
@@ -211,41 +218,93 @@
     transform: translateY(0);
   }
 
-  .eyebrow {
-    @apply inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.34em] text-gold-light/90;
+  /* Small-cap label. Colour is set by the section it sits in. */
+  .label {
+    @apply inline-flex items-center gap-2.5 text-[10px] font-medium uppercase tracking-[0.26em];
   }
 
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-[10px] font-medium uppercase tracking-[0.26em] text-olive;
+  }
+
+  .olive-rule,
   .gold-rule {
-    @apply h-px w-10 bg-gradient-to-r from-transparent via-gold/70 to-transparent;
+    @apply h-px w-8 bg-current opacity-40;
   }
 
   .display {
-    @apply font-serif font-light leading-[1.02] tracking-[-0.012em] text-cream;
+    @apply font-serif font-light leading-[0.98] text-ink;
     font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+    letter-spacing: -0.02em;
   }
 
+  .btn-primary,
   .btn-gold {
-    @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-light px-7 py-3.5 text-[13px] font-medium uppercase tracking-[0.14em] text-ink shadow-[0_18px_44px_-20px_rgba(198,164,106,0.75)] transition-all duration-500 ease-silk hover:-translate-y-0.5 hover:shadow-[0_26px_60px_-22px_rgba(217,183,122,0.85)] active:translate-y-0 active:scale-[0.99];
+    @apply relative inline-flex items-center justify-center gap-2.5 bg-rust px-7 py-4 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-paper transition-all duration-500 ease-silk hover:bg-rust-deep active:scale-[0.995] disabled:pointer-events-none disabled:opacity-50;
+    border-radius: 2px;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-line bg-cream/[0.02] px-7 py-3.5 text-[13px] font-medium uppercase tracking-[0.14em] text-cream/85 backdrop-blur-sm transition-all duration-500 ease-silk hover:border-gold/60 hover:bg-cream/[0.05] hover:text-cream;
+    @apply inline-flex items-center justify-center gap-2.5 border border-ink/25 bg-transparent px-7 py-4 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-ink transition-all duration-500 ease-silk hover:border-ink hover:bg-ink hover:text-paper;
+    border-radius: 2px;
   }
 
-  .card-surface {
-    @apply rounded-2xl border border-line bg-coal/50 backdrop-blur-sm transition-all duration-500 ease-silk;
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2.5 border border-cream/30 bg-transparent px-7 py-4 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-cream transition-all duration-500 ease-silk hover:border-cream hover:bg-cream hover:text-ink;
+    border-radius: 2px;
   }
 
+  /* Underline field: quieter than a filled box, and it keeps forms looking
+     like a printed order pad rather than a SaaS dashboard. */
   .field {
-    @apply w-full rounded-xl border border-line bg-ink/60 px-4 py-3.5 text-sm text-cream placeholder:text-sand/45 transition-colors duration-300 focus:border-gold/60 focus:bg-ink/90 focus:outline-none;
+    @apply w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-[15px] text-ink placeholder:text-stone-soft/70 transition-colors duration-300 focus:border-rust focus:outline-none;
+    border-radius: 0;
+  }
+
+  .field-inverse {
+    @apply w-full border-0 border-b border-cream/25 bg-transparent px-0 py-3 text-[15px] text-cream placeholder:text-cream/40 transition-colors duration-300 focus:border-cream focus:outline-none;
+    border-radius: 0;
   }
 
   .field-label {
-    @apply mb-2 block text-[10px] font-medium uppercase tracking-[0.26em] text-sand/80;
+    @apply mb-1 block text-[9.5px] font-medium uppercase tracking-[0.22em] text-stone-soft;
+  }
+
+  .field-label-inverse {
+    @apply mb-1 block text-[9.5px] font-medium uppercase tracking-[0.22em] text-cream/55;
+  }
+
+  /* Forms that sit on charcoal reuse the paper field classes, re-toned here. */
+  .form-inverse .field {
+    color: #f4eee1;
+    border-bottom-color: rgba(244, 238, 225, 0.26);
+  }
+
+  .form-inverse .field::placeholder {
+    color: rgba(244, 238, 225, 0.36);
+  }
+
+  .form-inverse .field:focus,
+  .form-inverse .field[aria-invalid="true"] {
+    border-bottom-color: #c86a44;
+  }
+
+  .form-inverse .field-label {
+    color: rgba(244, 238, 225, 0.55);
+  }
+
+  .form-inverse option {
+    background-color: #23201a;
+    color: #f4eee1;
   }
 
   .hairline {
-    @apply h-px w-full bg-gradient-to-r from-transparent via-line to-transparent;
+    @apply h-px w-full bg-hair;
+  }
+
+  .rule-dark {
+    @apply h-px w-full bg-cream/15;
   }
 
   /* The belt band adopts the house display face so the light stage reads as
@@ -253,7 +312,7 @@
   [data-slot="sushi-conveyor-menu"] h2 {
     font-family: var(--heading);
     font-weight: 300;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 
   .grain {
@@ -279,7 +338,7 @@
     mask-image: linear-gradient(to bottom, black 55%, transparent);
   }
 
-  .text-shadow-lux {
-    text-shadow: 0 2px 40px rgba(0, 0, 0, 0.55);
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }

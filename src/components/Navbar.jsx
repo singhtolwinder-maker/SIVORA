@@ -63,7 +63,7 @@ function useActiveSection() {
 }
 
 const linkClass =
-  "group relative inline-flex items-center whitespace-nowrap px-3 py-2 text-[12px] font-medium uppercase tracking-[0.16em] text-cream/65 transition-colors duration-300 hover:text-cream";
+  "group relative inline-flex items-center whitespace-nowrap px-3 py-2 text-[10.5px] font-medium uppercase tracking-[0.18em] text-stone transition-colors duration-300 hover:text-ink";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -72,7 +72,7 @@ export function Navbar() {
   const { user, itemCount, openCart, openAccount } = useShop();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -96,81 +96,65 @@ export function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-[60] transition-all duration-500 ease-silk ${
           scrolled
-            ? "border-b border-line bg-ink/90 shadow-[0_24px_70px_-45px_rgba(0,0,0,1)] backdrop-blur-xl"
-            : "border-b border-transparent bg-gradient-to-b from-ink/70 via-ink/25 to-transparent"
+            ? "border-b border-ink/15 bg-paper/95 backdrop-blur-md"
+            : "border-b border-ink/10 bg-paper/80 backdrop-blur-sm"
         }`}
       >
         <nav
           aria-label="Primary"
-          className={`mx-auto flex w-full max-w-8xl items-center justify-between gap-5 px-5 transition-[height] duration-500 ease-silk sm:px-7 lg:px-10 ${
-            scrolled ? "h-[4.5rem]" : "h-[5.5rem]"
+          className={`mx-auto flex w-full max-w-8xl items-center justify-between gap-5 px-5 transition-[height] duration-500 ease-silk sm:px-8 lg:px-12 ${
+            scrolled ? "h-[4.25rem]" : "h-[5rem]"
           }`}
         >
           {/* Wordmark */}
-          <a href="#home" className="group flex shrink-0 items-center gap-3.5" aria-label="SAVORA — home">
-            <span className="relative flex size-10 items-center justify-center rounded-full border border-gold/40 transition-transform duration-700 ease-silk group-hover:rotate-[10deg]">
-              <span className="absolute inset-[3px] rounded-full bg-gradient-to-br from-gold/25 via-transparent to-transparent" />
-              <span className="relative font-serif text-[17px] leading-none text-gold-light">S</span>
+          <a href="#home" className="group flex shrink-0 items-baseline gap-2" aria-label="SAVORA — home">
+            <span className="font-serif text-[1.28rem] leading-none tracking-[0.26em] text-ink">
+              SAVORA
             </span>
-            <span className="flex flex-col leading-none">
-              <span className="font-serif text-[1.22rem] tracking-[0.34em] text-cream">SAVORA</span>
-              <span className="mt-1.5 text-[8px] uppercase tracking-[0.44em] text-sand/70">Est. 2024</span>
-            </span>
+            <span className="size-1.5 translate-y-[-2px] rounded-full bg-rust" aria-hidden="true" />
+            <span className="sr-only">Est. 2024</span>
           </a>
 
           {/* Desktop links: the full bar needs 1280px once labels stop wrapping,
               so 1024–1279 uses the drawer instead of a squeezed header. */}
           <div className="hidden items-center xl:flex">
-            {navLinks.slice(0, 1).map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                aria-current={active === link.id ? "true" : undefined}
-                className={`${linkClass} ${active === link.id ? "text-cream" : ""}`}
-              >
-                {link.label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-3 -bottom-px h-px origin-left bg-gradient-to-r from-gold/80 to-transparent transition-transform duration-500 ease-silk ${
-                    active === link.id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                  }`}
-                />
-              </a>
-            ))}
-
             <NavigationMenu viewport={false} className="max-w-none flex-none">
               <NavigationMenuList className="flex-none">
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="group h-auto gap-1.5 rounded-none bg-transparent px-3 py-2 text-[12px] font-medium uppercase tracking-[0.16em] text-cream/65 hover:bg-transparent hover:text-cream focus:bg-transparent focus:text-cream data-[state=open]:bg-transparent data-[state=open]:text-cream">
-                    Tonight&rsquo;s Menu
+                  <NavigationMenuTrigger
+                    className={`group h-auto gap-1.5 rounded-none bg-transparent px-3 py-2 text-[10.5px] font-medium uppercase tracking-[0.18em] hover:bg-transparent hover:text-ink focus:bg-transparent focus:text-ink data-[state=open]:bg-transparent data-[state=open]:text-ink ${
+                      active === "menu" ? "text-ink" : "text-stone"
+                    }`}
+                  >
+                    Menu
                   </NavigationMenuTrigger>
-                  <NavigationMenuContent className="absolute left-1/2 top-full z-50 mt-3 w-[30rem] min-w-[30rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-2xl border border-line bg-coal/[0.98] p-2.5 shadow-[0_50px_120px_-50px_rgba(0,0,0,1)] backdrop-blur-xl md:w-[30rem] md:min-w-[30rem]">
+                  <NavigationMenuContent className="absolute left-1/2 top-full z-50 mt-3 w-[29rem] min-w-[29rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 border border-ink/15 bg-paper p-2 shadow-[0_40px_90px_-50px_rgba(25,23,18,0.5)] md:w-[29rem] md:min-w-[29rem]">
                     <div className="flex items-center justify-between px-4 pb-2.5 pt-3">
-                      <span className="text-[9px] uppercase tracking-[0.34em] text-sand/60">
+                      <span className="text-[9px] uppercase tracking-[0.24em] text-stone-soft">
                         Kitchen · 5 PM – 11:30 PM
                       </span>
                       <a
                         href="#menu"
-                        className="inline-flex items-center gap-1 text-[11px] text-gold-light/90 transition-colors hover:text-cream"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-rust transition-colors hover:text-rust-deep"
                       >
                         Full menu
                         <ArrowUpRight className="size-3" aria-hidden="true" />
                       </a>
                     </div>
-                    <ul className="grid gap-0.5">
+                    <ul className="grid">
                       {menuGroups.map((group) => (
                         <li key={group.title}>
                           <NavigationMenuLink
                             href="#menu"
-                            className="group flex w-full flex-row items-center justify-between gap-4 rounded-xl px-4 py-3.5 transition-colors duration-300 hover:bg-cream/[0.04] focus:bg-cream/[0.04]"
+                            className="group flex w-full flex-row items-center justify-between gap-4 border-t border-ink/10 px-4 py-3.5 transition-colors duration-300 hover:bg-paper-2 focus:bg-paper-2"
                           >
                             <span className="flex flex-col">
-                              <span className="font-serif text-[15px] text-cream transition-colors group-hover:text-gold-light">
+                              <span className="font-serif text-[15px] text-ink transition-colors group-hover:text-rust">
                                 {group.title}
                               </span>
-                              <span className="mt-0.5 text-[11px] text-sand/70">{group.copy}</span>
+                              <span className="mt-0.5 text-[11px] text-stone-soft">{group.copy}</span>
                             </span>
-                            <span className="shrink-0 font-mono text-[10px] tabular-nums tracking-wide text-gold/80">
+                            <span className="shrink-0 font-mono text-[10px] tabular tracking-wide text-stone-soft">
                               {group.price}
                             </span>
                           </NavigationMenuLink>
@@ -187,12 +171,12 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={active === link.id ? "true" : undefined}
-                className={`${linkClass} ${active === link.id ? "text-cream" : ""}`}
+                className={`${linkClass} ${active === link.id ? "text-ink" : ""}`}
               >
                 {link.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-3 -bottom-px h-px origin-left bg-gradient-to-r from-gold/80 to-transparent transition-transform duration-500 ease-silk ${
+                  className={`absolute inset-x-3 -bottom-px h-px origin-left bg-rust transition-transform duration-500 ease-silk ${
                     active === link.id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
@@ -201,10 +185,10 @@ export function Navbar() {
           </div>
 
           {/* Actions */}
-          <div className="flex shrink-0 items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5">
             <a
               href="tel:+12125550184"
-              className="hidden items-center gap-2 text-[12px] tracking-wide text-sand/80 transition-colors duration-300 hover:text-gold-light xl:inline-flex"
+              className="hidden items-center gap-2 px-2 text-[11px] font-medium tracking-wide text-stone transition-colors duration-300 hover:text-ink xl:inline-flex"
             >
               <Phone className="size-3.5" aria-hidden="true" />
               (212) 555-0184
@@ -213,11 +197,11 @@ export function Navbar() {
               type="button"
               onClick={openCart}
               aria-label={itemCount > 0 ? `Your order, ${itemCount} items` : "Your order"}
-              className="relative inline-flex size-11 items-center justify-center rounded-full border border-line text-cream/85 transition-colors duration-300 hover:border-gold/60 hover:text-gold-light"
+              className="relative inline-flex size-10 items-center justify-center text-ink/80 transition-colors duration-300 hover:text-rust"
             >
               <ShoppingBag className="size-[18px]" aria-hidden="true" />
               {itemCount > 0 && (
-                <span className="absolute -right-1 -top-1 inline-flex min-w-[18px] items-center justify-center rounded-full bg-gold px-1 text-[9px] font-semibold leading-[18px] text-ink">
+                <span className="absolute right-0 top-0 inline-flex min-w-[16px] items-center justify-center rounded-full bg-rust px-1 text-[9px] font-semibold leading-[16px] text-paper">
                   {itemCount}
                 </span>
               )}
@@ -226,28 +210,28 @@ export function Navbar() {
               type="button"
               onClick={() => (user ? openAccount() : openCart())}
               aria-label={user ? "Your account" : "Sign in"}
-              className="hidden size-11 items-center justify-center rounded-full border border-line text-cream/85 transition-colors duration-300 hover:border-gold/60 hover:text-gold-light sm:inline-flex"
+              className="hidden size-10 items-center justify-center text-ink/80 transition-colors duration-300 hover:text-rust sm:inline-flex"
             >
               <UserRound className="size-[18px]" aria-hidden="true" />
             </button>
-            <a href="#reserve" className="btn-gold hidden !px-6 !py-3 sm:inline-flex">
+            <a href="#reserve" className="btn-gold ml-2 hidden !px-5 !py-3 sm:inline-flex">
               Reserve
-              <ArrowRight className="size-3.5" aria-hidden="true" />
             </a>
             <button
               type="button"
               onClick={() => setOpen(true)}
               aria-label="Open menu"
               aria-expanded={open}
-              className="inline-flex size-11 items-center justify-center rounded-full border border-line text-cream transition-colors duration-300 hover:border-gold/60 hover:text-gold-light xl:hidden"
+              className="ml-1 inline-flex size-10 items-center justify-center text-ink transition-colors duration-300 hover:text-rust xl:hidden"
             >
-              <MenuIcon className="size-5" aria-hidden="true" />
+              <MenuIcon className="size-6" aria-hidden="true" />
             </button>
           </div>
         </nav>
       </header>
 
-      {/* Mobile drawer */}
+      {/* Drawer — opens from the left so it reads as a printed contents page,
+          distinct from the order drawer on the right. */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -261,75 +245,78 @@ export function Navbar() {
             aria-label="Site menu"
           >
             <div
-              className="absolute inset-0 bg-ink/85 backdrop-blur-sm"
+              className="absolute inset-0 bg-ink/45 backdrop-blur-sm"
               onClick={() => setOpen(false)}
             />
             <motion.div
-              initial={{ x: "100%" }}
+              initial={{ x: "-100%" }}
               animate={{ x: 0 }}
-              exit={{ x: "100%" }}
+              exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 32 }}
-              className="absolute right-0 top-0 flex h-full w-[min(90vw,25rem)] flex-col overflow-y-auto border-l border-line bg-ink px-6 pb-8 pt-6"
+              className="absolute left-0 top-0 flex h-full w-[min(90vw,25rem)] flex-col overflow-y-auto bg-paper"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-serif text-base tracking-[0.32em] text-cream">SAVORA</span>
+              <div className="flex items-center justify-between border-b border-ink/12 px-6 py-5">
+                <span className="flex items-baseline gap-2">
+                  <span className="font-serif text-base tracking-[0.26em] text-ink">SAVORA</span>
+                  <span className="size-1.5 rounded-full bg-rust" aria-hidden="true" />
+                </span>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
-                  className="inline-flex size-11 items-center justify-center rounded-full border border-line text-cream/80 transition-colors hover:border-gold/60 hover:text-gold-light"
+                  className="inline-flex size-10 items-center justify-center text-ink/70 transition-colors hover:text-rust"
                 >
                   <X className="size-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <nav aria-label="Mobile" className="mt-10 flex flex-col">
+              <nav aria-label="Mobile" className="flex flex-col px-6 pt-4">
                 {drawerLinks.map((link, i) => (
                   <motion.a
                     key={link.href}
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    initial={{ opacity: 0, x: 18 }}
+                    initial={{ opacity: 0, x: -14 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.06 + i * 0.045, duration: 0.4 }}
-                    className="group flex items-baseline justify-between border-b border-line/60 py-4"
+                    transition={{ delay: 0.05 + i * 0.04, duration: 0.4 }}
+                    className="group flex items-baseline justify-between gap-4 border-b border-ink/10 py-4"
                   >
-                    <span className="font-serif text-2xl font-light text-cream/90 transition-colors group-hover:text-gold-light">
+                    <span className="font-serif text-[1.7rem] font-light leading-none text-ink transition-colors group-hover:text-rust">
                       {link.label}
                     </span>
-                    <span className="font-mono text-[10px] tracking-widest text-sand/40">
+                    <span className="font-mono text-[9px] tracking-widest text-stone-soft">
                       0{i + 1}
                     </span>
                   </motion.a>
                 ))}
               </nav>
 
-              <a href="#reserve" onClick={() => setOpen(false)} className="btn-gold mt-8 w-full">
-                Reserve a Table
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </a>
-
-              {/* The account control leaves the header below `sm` so the bar fits
-                  320px phones; it stays reachable here instead. */}
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  if (user) openAccount();
-                  else openCart();
-                }}
-                className="mt-3 inline-flex w-full items-center justify-center gap-2 py-3 text-[11px] uppercase tracking-[0.22em] text-sand/70 transition-colors hover:text-gold-light sm:hidden"
-              >
-                <UserRound className="size-3.5" aria-hidden="true" />
-                {user ? "Your account" : "Sign in"}
-              </button>
-
-              <div className="mt-auto space-y-2 pt-10 text-center text-[11px] leading-relaxed text-sand/70">
-                <p>Tue – Sun · 5:00 PM – 11:30 PM</p>
-                <a href="tel:+12125550184" className="block transition-colors hover:text-gold-light">
-                  (212) 555-0184
+              <div className="mt-auto px-6 pb-8 pt-8">
+                <a href="#reserve" onClick={() => setOpen(false)} className="btn-gold w-full">
+                  Reserve a Table
+                  <ArrowRight className="size-4" aria-hidden="true" />
                 </a>
-                <p>1428 Hudson Street, New York</p>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    if (user) openAccount();
+                    else openCart();
+                  }}
+                  className="mt-3 inline-flex w-full items-center justify-center gap-2 py-3 text-[10px] uppercase tracking-[0.22em] text-stone-soft transition-colors hover:text-ink sm:hidden"
+                >
+                  <UserRound className="size-3.5" aria-hidden="true" />
+                  {user ? "Your account" : "Sign in"}
+                </button>
+
+                <div className="mt-6 space-y-1.5 border-t border-ink/12 pt-5 text-[11px] leading-relaxed text-stone-soft">
+                  <p>Tue – Sun · 5:00 PM – 11:30 PM</p>
+                  <a href="tel:+12125550184" className="block transition-colors hover:text-rust">
+                    (212) 555-0184
+                  </a>
+                  <p>1428 Hudson Street, New York</p>
+                </div>
               </div>
             </motion.div>
           </motion.div>

@@ -95,26 +95,26 @@ export function AccountPanel() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 34 }}
-            className="absolute right-0 top-0 flex h-full w-full max-w-[34rem] flex-col overflow-y-auto border-l border-line bg-ink px-5 pb-10 pt-5 sm:px-7"
+            className="absolute right-0 top-0 flex h-full w-full max-w-[34rem] flex-col overflow-y-auto border-l border-cream/15 bg-ink px-5 pb-10 pt-5 sm:px-7"
           >
-            <div className="flex items-start justify-between border-b border-line/60 pb-4">
+            <div className="flex items-start justify-between border-b border-cream/15 pb-4">
               <div>
-                <p className="text-[9px] uppercase tracking-[0.3em] text-gold/80">Your account</p>
-                <h2 className="mt-2 font-serif text-2xl font-light text-cream">{user.name}</h2>
-                <p className="mt-1 text-[12px] text-sand/60">{user.email}</p>
+                <p className="text-[9px] uppercase tracking-[0.24em] text-rust-light">Your account</p>
+                <h2 className="mt-2 font-serif text-[1.6rem] font-light text-cream">{user.name}</h2>
+                <p className="mt-1 text-[12px] text-cream/50">{user.email}</p>
               </div>
               <button
                 type="button"
                 onClick={closeAccount}
                 aria-label="Close account panel"
-                className="inline-flex size-10 items-center justify-center rounded-full border border-line text-cream/75 transition-colors hover:border-gold/60 hover:text-gold-light"
+                className="inline-flex size-9 items-center justify-center border border-cream/20 text-cream/70 transition-colors hover:border-cream/60 hover:text-cream"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
             </div>
 
             <div className="mt-4 flex items-center justify-between gap-3">
-              <div className="flex gap-1 rounded-full border border-line/70 p-1">
+              <div className="flex border border-cream/20">
                 {[
                   ["orders", "Orders"],
                   ["reservations", "Reservations"],
@@ -124,8 +124,8 @@ export function AccountPanel() {
                     type="button"
                     onClick={() => setTab(value)}
                     aria-pressed={tab === value}
-                    className={`rounded-full px-4 py-2 text-[10px] uppercase tracking-[0.2em] transition-colors ${
-                      tab === value ? "bg-gold text-ink" : "text-cream/60 hover:text-cream"
+                    className={`px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                      tab === value ? "bg-cream text-ink" : "text-cream/55 hover:text-cream"
                     }`}
                   >
                     {label}
@@ -135,7 +135,7 @@ export function AccountPanel() {
               <button
                 type="button"
                 onClick={signOut}
-                className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-sand/60 transition-colors hover:text-cream"
+                className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-cream/45 transition-colors hover:text-cream"
               >
                 <LogOut className="size-3.5" aria-hidden="true" />
                 Sign out
@@ -143,7 +143,7 @@ export function AccountPanel() {
             </div>
 
             {error && (
-              <p role="alert" className="mt-4 rounded-xl border border-destructive/40 bg-destructive/10 px-3 py-2 text-[12px] text-cream/90">
+              <p role="alert" className="mt-4 border-l-2 border-rust-light bg-rust/10 px-3 py-2 text-[12px] text-cream/90">
                 {error}
               </p>
             )}
@@ -151,25 +151,25 @@ export function AccountPanel() {
             <div className="mt-5">
               {tab === "orders" && (
                 <>
-                  {!orders && <p className="py-8 text-center text-sm text-sand/60">Loading orders…</p>}
+                  {!orders && <p className="py-8 text-center text-sm text-cream/50">Loading orders…</p>}
                   {orders?.length === 0 && (
-                    <p className="py-8 text-center text-[13px] text-sand/60">
+                    <p className="py-8 text-center text-[13px] text-cream/50">
                       No orders yet. Add a dish from the menu to get started.
                     </p>
                   )}
                   <ul className="space-y-3">
                     {orders?.map((order) => (
-                      <li key={order.id} className="rounded-xl border border-line/70 bg-coal/40 p-4">
+                      <li key={order.id} className="border border-cream/15 p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="font-mono text-[12px] tracking-wide text-gold-light">{order.orderNumber}</p>
-                          <span className="rounded-full border border-line/70 px-2.5 py-0.5 text-[9px] uppercase tracking-[0.18em] text-cream/70">
+                          <p className="font-mono text-[12px] tracking-wide text-rust-light">{order.orderNumber}</p>
+                          <span className="border border-cream/25 px-2.5 py-0.5 text-[9px] uppercase tracking-[0.18em] text-cream/60">
                             {statusLabel(order.status)}
                           </span>
                         </div>
-                        <p className="mt-2 text-[12px] leading-relaxed text-sand/75">
+                        <p className="mt-2 text-[12px] leading-relaxed text-cream/65">
                           {order.items.map((item) => `${item.quantity}× ${item.name}`).join(", ")}
                         </p>
-                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-sand/55">
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-cream/45">
                           <span>
                             {dateTimeLabel(order.createdAt)} · {order.type}
                           </span>
@@ -180,7 +180,7 @@ export function AccountPanel() {
                             type="button"
                             disabled={busyId === order.id}
                             onClick={() => cancelOrder(order.id)}
-                            className="mt-3 text-[10px] uppercase tracking-[0.2em] text-destructive/80 transition-colors hover:text-destructive disabled:opacity-50"
+                            className="mt-3 text-[10px] uppercase tracking-[0.2em] text-rust-light/80 transition-colors hover:text-rust-light disabled:opacity-50"
                           >
                             {busyId === order.id ? "Cancelling…" : "Cancel order"}
                           </button>
@@ -193,33 +193,33 @@ export function AccountPanel() {
 
               {tab === "reservations" && (
                 <>
-                  {!reservations && <p className="py-8 text-center text-sm text-sand/60">Loading reservations…</p>}
+                  {!reservations && <p className="py-8 text-center text-sm text-cream/50">Loading reservations…</p>}
                   {reservations?.length === 0 && (
-                    <p className="py-8 text-center text-[13px] text-sand/60">
+                    <p className="py-8 text-center text-[13px] text-cream/50">
                       No reservations yet. Book a table from the reservation section.
                     </p>
                   )}
                   <ul className="space-y-3">
                     {reservations?.map((reservation) => (
-                      <li key={reservation.id ?? reservation.reservationCode} className="rounded-xl border border-line/70 bg-coal/40 p-4">
+                      <li key={reservation.id ?? reservation.reservationCode} className="border border-cream/15 p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="font-mono text-[12px] tracking-wide text-gold-light">
+                          <p className="font-mono text-[12px] tracking-wide text-rust-light">
                             {reservation.reservationCode}
                           </p>
-                          <span className="rounded-full border border-line/70 px-2.5 py-0.5 text-[9px] uppercase tracking-[0.18em] text-cream/70">
+                          <span className="border border-cream/25 px-2.5 py-0.5 text-[9px] uppercase tracking-[0.18em] text-cream/60">
                             {statusLabel(reservation.status)}
                           </span>
                         </div>
                         <p className="mt-2 text-[13px] text-cream/90">
                           {dayLabel(reservation.date)} · {slotLabel(reservation.time)}
                         </p>
-                        <p className="mt-1 text-[11px] text-sand/60">{reservation.partySize} guests</p>
+                        <p className="mt-1 text-[11px] text-cream/45">{reservation.partySize} guests</p>
                         {["pending", "confirmed"].includes(reservation.status) && reservation.id && (
                           <button
                             type="button"
                             disabled={busyId === reservation.id}
                             onClick={() => cancelReservation(reservation.id)}
-                            className="mt-3 text-[10px] uppercase tracking-[0.2em] text-destructive/80 transition-colors hover:text-destructive disabled:opacity-50"
+                            className="mt-3 text-[10px] uppercase tracking-[0.2em] text-rust-light/80 transition-colors hover:text-rust-light disabled:opacity-50"
                           >
                             {busyId === reservation.id ? "Cancelling…" : "Cancel reservation"}
                           </button>

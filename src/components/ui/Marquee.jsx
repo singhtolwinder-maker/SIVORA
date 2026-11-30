@@ -4,21 +4,21 @@
  */
 export function Marquee({ items, className = "" }) {
   const row = (
-    <ul className="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14">
+    <ul className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12">
       {items.map((item, i) => (
-        <li key={`${item}-${i}`} className="flex shrink-0 items-center gap-10 sm:gap-14">
-          <span className="whitespace-nowrap font-serif text-sm italic tracking-wide text-sand/85 sm:text-base">
+        <li key={`${item}-${i}`} className="flex shrink-0 items-center gap-8 sm:gap-12">
+          <span className="whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.24em] text-cream/85 sm:text-[11px]">
             {item}
           </span>
-          <span className="size-1 shrink-0 rotate-45 bg-gold/50" aria-hidden="true" />
+          <span className="size-1 shrink-0 rounded-full bg-rust-light/80" aria-hidden="true" />
         </li>
       ))}
     </ul>
   );
 
   return (
-    <div className={`group relative overflow-hidden border-y border-line bg-coal/40 ${className}`}>
-      <div className="mask-fade-x flex w-max animate-marquee-left group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+    <div className={`group relative overflow-hidden bg-olive-deep ${className}`}>
+      <div className="mask-fade-x flex w-max animate-marquee-left py-4 group-hover:[animation-play-state:paused] motion-reduce:animate-none sm:py-5">
         {row}
         <div aria-hidden="true" className="flex">
           {row}

@@ -59,11 +59,12 @@ export function Experiences() {
     <section
       id="experiences"
       aria-labelledby="experiences-heading"
-      className="relative scroll-mt-24 overflow-hidden border-t border-line/60 bg-ink py-20 lg:py-28"
+      className="relative scroll-mt-20 overflow-hidden bg-paper-2 py-20 lg:py-28"
     >
       <div className="section-shell relative">
         <SectionHeading
           id="experiences-heading"
+          index="06"
           eyebrow="How to Dine"
           title={
             <>
@@ -75,52 +76,56 @@ export function Experiences() {
           copy="Prices are per guest unless noted. Tax and service are additional; every experience includes the full room."
         />
 
-        <div className="mt-14 border-t border-line/70">
+        <div className="mt-14 border-t border-ink/20">
           {experiences.map((experience, i) => (
-            <Reveal key={experience.id} className="border-b border-line/70">
-              <div className="grid gap-6 py-9 lg:grid-cols-[2.5rem_minmax(0,1.05fr)_minmax(0,0.95fr)_auto] lg:items-start lg:gap-10 lg:py-11">
-                <span className="font-mono text-[10px] tracking-[0.22em] text-gold/60 lg:pt-3">
+            <Reveal key={experience.id} className="border-b border-ink/20">
+              <div
+                className={`grid gap-6 py-8 lg:grid-cols-[2.5rem_minmax(0,1fr)_minmax(0,0.9fr)_auto] lg:items-start lg:gap-10 lg:py-10 ${
+                  experience.featured ? "border-l-2 border-rust pl-5 lg:pl-7" : "pl-0"
+                }`}
+              >
+                <span className="font-mono text-[9.5px] tracking-[0.2em] text-rust lg:pt-2.5">
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
                 <div>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <h3 className="font-serif text-[1.7rem] font-light leading-tight text-cream sm:text-[2rem]">
+                    <h3 className="font-serif text-[1.6rem] font-light leading-tight text-ink sm:text-[1.95rem]">
                       {experience.name}
                     </h3>
                     {experience.featured && (
-                      <span className="border border-gold/40 px-2 py-0.5 text-[8px] font-medium uppercase tracking-[0.24em] text-gold-light">
+                      <span className="bg-rust px-2 py-0.5 text-[8px] font-semibold uppercase tracking-[0.2em] text-paper">
                         Most requested
                       </span>
                     )}
                   </div>
-                  <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-sand/80">
+                  <p className="mt-2 max-w-sm text-[13px] leading-[1.7] text-stone">
                     {experience.blurb}
                   </p>
                 </div>
 
-                <ul className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2 lg:pt-1">
+                <ul className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2 lg:pt-1.5">
                   {experience.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-baseline gap-2.5 text-[12px] leading-relaxed text-cream/70"
+                      className="flex items-baseline gap-2.5 text-[12px] leading-relaxed text-stone"
                     >
-                      <span className="h-px w-3 shrink-0 translate-y-[-3px] bg-gold/50" aria-hidden="true" />
+                      <span className="h-px w-2.5 shrink-0 translate-y-[-3px] bg-olive/70" aria-hidden="true" />
                       {feature}
                     </li>
                   ))}
                 </ul>
 
                 <div className="flex items-end justify-between gap-8 lg:flex-col lg:items-end lg:gap-3">
-                  <p className="whitespace-nowrap font-serif text-[2rem] font-light leading-none text-gold-light">
+                  <p className="whitespace-nowrap font-serif text-[1.9rem] font-light leading-none text-ink">
                     {experience.price}
-                    <span className="ml-2 align-middle text-[9px] uppercase tracking-[0.2em] text-sand/55">
+                    <span className="ml-2 align-middle font-sans text-[9px] uppercase tracking-[0.18em] text-stone-soft">
                       {experience.unit}
                     </span>
                   </p>
                   <a
                     href={experience.href}
-                    className="group inline-flex items-center gap-2 pb-1 text-[10px] uppercase tracking-[0.2em] text-cream/70 transition-colors hover:text-gold-light"
+                    className="group inline-flex items-center gap-2 pb-1 text-[10px] uppercase tracking-[0.18em] text-rust transition-colors hover:text-rust-deep"
                   >
                     {experience.cta}
                     <ArrowRight
@@ -134,7 +139,7 @@ export function Experiences() {
           ))}
         </div>
 
-        <Reveal delay={0.1} className="mt-8 text-[11px] leading-relaxed text-sand/70">
+        <Reveal delay={0.08} className="mt-7 text-[11.5px] leading-relaxed text-stone-soft">
           Parties of seven or more are seated in the Library room. Dietary requirements handled with
           24 hours&rsquo; notice.
         </Reveal>

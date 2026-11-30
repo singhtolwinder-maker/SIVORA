@@ -41,13 +41,13 @@ function ShopToast() {
   return (
     <div
       role="status"
-      className="fixed bottom-6 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-3 rounded-full border border-line bg-coal/95 px-4 py-2.5 text-[12px] text-cream shadow-[0_30px_80px_-40px_rgba(0,0,0,1)] backdrop-blur-xl"
+      className="fixed bottom-6 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-3 border border-cream/20 bg-ink/95 px-4 py-2.5 text-[12px] text-cream shadow-[0_30px_80px_-40px_rgba(25,23,18,0.9)] backdrop-blur-xl"
     >
       <span>{toast}</span>
       <button
         type="button"
         onClick={openCart}
-        className="text-[10px] uppercase tracking-[0.18em] text-gold-light transition-colors hover:text-cream"
+        className="text-[10px] uppercase tracking-[0.18em] text-rust-light transition-colors hover:text-cream"
       >
         View order
       </button>
@@ -74,7 +74,7 @@ function Storefront() {
   }, []);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-ink">
+    <div className="relative flex min-h-screen flex-col bg-paper">
       <a href="#main" className="skip-link">
         Skip to content
       </a>

@@ -5,45 +5,71 @@ export default {
   theme: {
     extend: {
       colors: {
-        /* SAVORA core palette */
-        ink: "#11110F",
-        coal: "#191916",
-        cream: "#F4EFE6",
-        sand: "#B3ADA2",
-        line: "rgba(198,164,106,0.22)",
+        /* SAVORA — Modern American Contemporary.
+           Ivory stock, charcoal ink, botanical olive, burnt rust. */
+        paper: {
+          DEFAULT: "#F4EEE1",
+          2: "#EAE1D0",
+          3: "#DED3BD",
+        },
+        ink: {
+          DEFAULT: "#191712",
+          soft: "#23201A",
+        },
+        stone: {
+          DEFAULT: "#4A463D",
+          soft: "#6F685B",
+        },
+        olive: {
+          DEFAULT: "#4B5A32",
+          light: "#6B7D4B",
+          deep: "#333F1D",
+        },
+        rust: {
+          DEFAULT: "#AE512E",
+          light: "#C86A44",
+          deep: "#873C1E",
+        },
+        hair: "rgba(25,23,18,0.14)",
+
+        /* Legacy names kept so shared primitives and the dashboard keep
+           resolving: on the storefront `cream` is the paper, `ink` its ink. */
+        cream: "#F4EEE1",
+        sand: "#B6AC99",
+        coal: "#23201A",
+        line: "rgba(244,238,225,0.16)",
         gold: {
-          DEFAULT: "#C6A46A",
-          light: "#D9B77A",
-          deep: "#9A7B4B",
-          ink: "#6E5633",
+          DEFAULT: "#4B5A32",
+          light: "#6B7D4B",
+          deep: "#333F1D",
+          ink: "#242D14",
         },
 
-        /* Re-mapped warm neutrals so every existing component inherits the palette */
         amber: {
-          50: "#FBF7EF",
-          100: "#F4EFE6",
-          200: "#EADDC6",
-          300: "#D9B77A",
-          400: "#CFA96B",
-          500: "#C6A46A",
-          600: "#B08F58",
-          700: "#8C6F42",
-          800: "#6B5432",
-          900: "#4A3A23",
-          950: "#2A2115",
+          50: "#F7F2E7",
+          100: "#F4EEE1",
+          200: "#E4DBC7",
+          300: "#8FA06B",
+          400: "#74874F",
+          500: "#5C6E3D",
+          600: "#4B5A32",
+          700: "#3D4A28",
+          800: "#2C361C",
+          900: "#1E2513",
+          950: "#12170B",
         },
         neutral: {
-          50: "#FAF8F4",
-          100: "#F5F0E8",
-          200: "#E4DFD5",
-          300: "#C9C3B8",
-          400: "#A9A399",
-          500: "#8C877D",
-          600: "#6F6A61",
-          700: "#54504A",
-          800: "#3A3732",
-          900: "#26241F",
-          950: "#191916",
+          50: "#F7F2E7",
+          100: "#F4EEE1",
+          200: "#E4DBC7",
+          300: "#C7BBA4",
+          400: "#9E9481",
+          500: "#7C7466",
+          600: "#615B50",
+          700: "#484339",
+          800: "#302C24",
+          900: "#1E1B15",
+          950: "#191712",
         },
 
         /* Semantic tokens for the conveyor + form primitives */
@@ -88,33 +114,35 @@ export default {
           5: "hsl(var(--chart-5))",
         },
 
-        /* Kept for backwards compatibility with existing markup */
         savora: {
-          gold: "#C6A46A",
-          "gold-light": "#D9B77A",
-          "gold-dark": "#9A7B4B",
-          cream: "#F4EFE6",
-          dark: "#11110F",
-          charcoal: "#191916",
-          ink: "#0D0D0B",
-          smoke: "#191916",
+          gold: "#4B5A32",
+          "gold-light": "#6B7D4B",
+          "gold-dark": "#333F1D",
+          cream: "#F4EEE1",
+          dark: "#191712",
+          charcoal: "#23201A",
+          ink: "#14120D",
+          smoke: "#23201A",
+          olive: "#4B5A32",
+          rust: "#AE512E",
         },
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "Segoe UI", "Roboto", "sans-serif"],
-        serif: ["Newsreader", "Georgia", "serif"],
-        mono: ["ui-monospace", "Consolas", "monospace"],
+        serif: ["Fraunces", "Georgia", "serif"],
+        mono: ["IBM Plex Mono", "ui-monospace", "Consolas", "monospace"],
       },
       letterSpacing: {
         widest: "0.24em",
         editorial: "0.34em",
       },
-      /* Print-led geometry: surfaces are squared to a hairline edge, never
-         pill-softened. Buttons keep their own rounded-full shape. */
+      /* Editorial geometry: surfaces are squared to a hairline edge, never
+         pill-softened. Only small controls keep a radius. */
       borderRadius: {
-        lg: "2px",
-        xl: "2px",
-        "2xl": "3px",
+        none: "0",
+        lg: "1px",
+        xl: "1px",
+        "2xl": "2px",
         "4xl": "2rem",
         "5xl": "2.75rem",
       },
@@ -144,11 +172,11 @@ export default {
       },
       animation: {
         "fade-up": "fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both",
-        "marquee-left": "marquee-left 38s linear infinite",
+        "marquee-left": "marquee-left 44s linear infinite",
         shimmer: "shimmer 6s linear infinite",
         "slow-zoom": "slow-zoom 24s ease-in-out infinite alternate",
       },
     },
   },
   plugins: [],
-}
+};

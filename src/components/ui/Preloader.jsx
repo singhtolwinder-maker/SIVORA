@@ -61,7 +61,7 @@ export function Preloader() {
     <div
       aria-hidden="true"
       style={{ pointerEvents: "none" }}
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-ink transition-opacity duration-700 ease-out ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-paper transition-opacity duration-700 ease-out ${
         open ? "opacity-100" : "opacity-0"
       }`}
     >
@@ -70,7 +70,7 @@ export function Preloader() {
         initial={{ opacity: 0, y: 16, letterSpacing: "0.2em" }}
         animate={{ opacity: 1, y: 0, letterSpacing: "0.4em" }}
         transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-        className="font-serif text-2xl text-cream sm:text-3xl"
+        className="font-serif text-2xl tracking-[0.2em] text-ink sm:text-3xl"
       >
         SAVORA
       </motion.p>
@@ -78,13 +78,13 @@ export function Preloader() {
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
         transition={{ duration: 1.3, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-6 h-px w-40 origin-left bg-gradient-to-r from-transparent via-gold to-transparent"
+        className="mt-6 h-px w-40 origin-left bg-gradient-to-r from-transparent via-rust to-transparent"
       />
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.35, duration: 0.8 }}
-        className="mt-5 text-[9px] uppercase tracking-[0.4em] text-sand/60"
+        className="mt-5 text-[9px] uppercase tracking-[0.32em] text-stone-soft"
       >
         West Village · New York
       </motion.p>

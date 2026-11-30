@@ -66,7 +66,7 @@ export function ContactForm() {
   };
 
   return (
-    <div className="relative">
+    <div className="form-inverse relative">
       <AnimatePresence mode="wait">
         {status === "sent" ? (
           <motion.div
@@ -75,17 +75,17 @@ export function ContactForm() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
-            className="flex min-h-[16rem] flex-col items-center justify-center rounded-xl border border-line/70 bg-ink/50 p-6 text-center"
+            className="flex min-h-[16rem] flex-col items-center justify-center border border-cream/15 p-6 text-center"
             role="status"
           >
-            <span className="inline-flex size-11 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold-light">
+            <span className="inline-flex size-11 items-center justify-center border border-rust-light/50 text-rust-light">
               <Check className="size-5" aria-hidden="true" />
             </span>
             <p className="mt-4 font-serif text-2xl font-light text-cream">Message received</p>
-            <p className="mt-2 max-w-xs text-[13px] leading-relaxed text-sand">
+            <p className="mt-2 max-w-xs text-[13px] leading-relaxed text-cream/65">
               Thank you. Our team replies within one business day.
             </p>
-            <button type="button" onClick={() => setStatus("idle")} className="btn-ghost mt-5">
+            <button type="button" onClick={() => setStatus("idle")} className="btn-ghost-light mt-5">
               Send another
             </button>
           </motion.div>
@@ -109,13 +109,13 @@ export function ContactForm() {
                   name="name"
                   type="text"
                   autoComplete="name"
-                  placeholder="Alex Morgan"
+                  placeholder="Your full name"
                   value={values.name}
                   onChange={update("name")}
                   aria-invalid={Boolean(errors.name)}
                   className={`field ${errors.name ? "border-destructive/70" : ""}`}
                 />
-                {errors.name && <p className="mt-1.5 text-[11px] text-destructive">{errors.name}</p>}
+                {errors.name && <p className="mt-1.5 text-[11px] text-rust-light">{errors.name}</p>}
               </div>
               <div>
                 <label htmlFor="contact-email" className="field-label">
@@ -126,27 +126,27 @@ export function ContactForm() {
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="alex@example.com"
+                  placeholder="you@example.com"
                   value={values.email}
                   onChange={update("email")}
                   aria-invalid={Boolean(errors.email)}
                   className={`field ${errors.email ? "border-destructive/70" : ""}`}
                 />
-                {errors.email && <p className="mt-1.5 text-[11px] text-destructive">{errors.email}</p>}
+                {errors.email && <p className="mt-1.5 text-[11px] text-rust-light">{errors.email}</p>}
               </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="contact-phone" className="field-label">
-                  Phone <span className="normal-case tracking-normal text-sand/40">(optional)</span>
+                  Phone <span className="normal-case tracking-normal text-cream/35">(optional)</span>
                 </label>
                 <input
                   id="contact-phone"
                   name="phone"
                   type="tel"
                   autoComplete="tel"
-                  placeholder="(212) 555-0184"
+                  placeholder="(212) 000-0000"
                   value={values.phone}
                   onChange={update("phone")}
                   className="field"
@@ -190,11 +190,11 @@ export function ContactForm() {
                 aria-invalid={Boolean(errors.message)}
                 className={`field resize-none ${errors.message ? "border-destructive/70" : ""}`}
               />
-              {errors.message && <p className="mt-1.5 text-[11px] text-destructive">{errors.message}</p>}
+              {errors.message && <p className="mt-1.5 text-[11px] text-rust-light">{errors.message}</p>}
             </div>
 
             {notice && (
-              <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-[12px] text-cream">
+              <p role="alert" className="border-l-2 border-rust-light bg-rust/10 px-3 py-2 text-[12px] text-cream">
                 {notice}
               </p>
             )}
