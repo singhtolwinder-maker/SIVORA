@@ -5,6 +5,7 @@ import MenuItem from "../models/MenuItem.js";
 import User from "../models/User.js";
 import { ROLES } from "../config/constants.js";
 import { seedMenu } from "./seedData.js";
+import { assertSafeTarget } from "../utils/dbTarget.js";
 
 /** Development convenience only; production must supply its own password. */
 const DEV_FALLBACK_PASSWORD = "ChangeMe!2026";
@@ -73,6 +74,8 @@ async function seedMenuItems() {
 
 async function main() {
   try {
+    const target = assertSafeTarget(config.MONGODB_URI, { action: "seed", writes: true });
+    console.info(`[seed] target ${target.label}${target.production ? " (production)" : ""}.`);
     await connectDatabase();
     await Promise.all([User.init(), MenuItem.init()]);
     await seedAdmin();

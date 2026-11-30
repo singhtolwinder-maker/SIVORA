@@ -32,7 +32,10 @@ export const password = z
   .max(72, "Use at most 72 characters.")
   .regex(/[a-z]/, "Include a lowercase letter.")
   .regex(/[A-Z]/, "Include an uppercase letter.")
-  .regex(/\d/, "Include a number.");
+  .regex(/\d/, "Include a number.")
+  // bcrypt truncates the input at 72 BYTES, so a multi-byte password could be
+  // silently shortened. Reject that instead of hashing only part of it.
+  .refine((value) => Buffer.byteLength(value, "utf8") <= 72, "Use at most 72 bytes (shorter with accents or emoji).");
 
 export const paginationQuery = {
   page: z.coerce.number().int().min(1).max(10_000).optional().default(1),

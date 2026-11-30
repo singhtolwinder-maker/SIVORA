@@ -1,10 +1,12 @@
 import { sendSuccess } from "../utils/apiResponse.js";
+import { sanitizeText } from "../utils/sanitizeText.js";
 
 const MAX_STACK_LINES = 12;
 
 function trimStack(stack) {
   if (!stack) return undefined;
-  return stack.split("\n").slice(0, MAX_STACK_LINES).join("\n");
+  // One structured line: a client must not be able to inject new log entries.
+  return sanitizeText(stack.split("\n").slice(0, MAX_STACK_LINES).join("\n"), 4000);
 }
 
 /**
@@ -23,9 +25,9 @@ export function reportClientError(req, res) {
     `[client-error] ${JSON.stringify({
       at: new Date().toISOString(),
       requestId: req.id,
-      route: report.route,
-      source: report.source,
-      message: report.message,
+      route: sanitizeText(report.route, 200),
+      source: sanitizeText(report.source, 300),
+      message: sanitizeText(report.message, 500),
       stack: trimStack(report.stack),
       componentStack: trimStack(report.componentStack),
     })}`,

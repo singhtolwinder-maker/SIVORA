@@ -4,6 +4,20 @@ import { paginationQuery } from "./common.js";
 
 const sortOptions = ["newest", "name", "price_asc", "price_desc", "rating"];
 
+// Only a real web URL or a root-relative path. This keeps javascript:, data:
+// and protocol-relative (//host) values out of a field that ends up in an
+// <img src> and in admin links.
+const imageUrl = z
+  .string()
+  .trim()
+  .min(1)
+  .max(500)
+  .refine((value) => {
+    if (value.includes("\\")) return false;
+    const isPath = value.startsWith("/") && !value.startsWith("//");
+    return isPath || /^https?:\/\/[^\s]+$/i.test(value);
+  }, "Use an http(s) URL or a path starting with /.");
+
 export const listMenuSchema = z.object({
   ...paginationQuery,
   search: z.string().trim().max(80).optional(),
@@ -21,7 +35,7 @@ const menuItemFields = {
   category: z.enum(MENU_CATEGORIES),
   price: z.coerce.number().min(0).max(10_000),
   compareAtPrice: z.coerce.number().min(0).max(10_000).optional(),
-  imageUrl: z.string().trim().min(1).max(500),
+  imageUrl,
   imageAlt: z.string().trim().max(160).optional(),
   ingredients: z.array(z.string().trim().min(1).max(60)).max(40).optional(),
   allergens: z.array(z.string().trim().min(1).max(60)).max(20).optional(),

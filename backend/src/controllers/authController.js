@@ -68,11 +68,12 @@ export const forgotPassword = asyncHandler(async (req, res) => {
   const result = await authService.requestPasswordReset(req.valid.body.email);
   const message = "If that email is registered, a reset link is on its way.";
 
-  // Never reveal whether the account exists. The link is echoed in non-production
-  // only, so the flow can be completed without a mail server.
+  // Never reveal whether the account exists. The link is echoed for local
+  // development and tests only; staging and production must never hand a working
+  // reset token to the caller.
   return sendSuccess(res, {
     message,
-    data: config.isProduction ? null : { devResetUrl: result.devUrl ?? null },
+    data: config.isDevelopment || config.isTest ? { devResetUrl: result.devUrl ?? null } : null,
   });
 });
 

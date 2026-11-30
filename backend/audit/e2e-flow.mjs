@@ -8,6 +8,21 @@
  *   node backend/audit/e2e-flow.mjs http://127.0.0.1:5174
  */
 const BASE = (process.argv[2] || "http://127.0.0.1:5174").replace(/\/$/, "");
+const baseHost = (() => {
+  try {
+    return new URL(BASE).hostname;
+  } catch {
+    return "";
+  }
+})();
+const LOOPBACK = new Set(["127.0.0.1", "localhost", "::1", "[::1]"]);
+if (!LOOPBACK.has(baseHost) && process.env.ALLOW_REMOTE_AUDIT !== "true") {
+  console.error(
+    `Refusing to run against ${BASE}: this flow creates accounts. ` +
+      "Use a loopback URL, or set ALLOW_REMOTE_AUDIT=true for a disposable environment.",
+  );
+  process.exit(1);
+}
 const ADMIN_EMAIL = process.env.E2E_ADMIN_EMAIL || "admin@savora.com";
 const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD || "";
 

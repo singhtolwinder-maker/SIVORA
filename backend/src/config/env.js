@@ -1,10 +1,17 @@
 import "dotenv/config";
 import { z } from "zod";
 
-const isProduction = process.env.NODE_ENV === "production";
+// A hosting platform sets one of these markers. When NODE_ENV is missing there,
+// defaulting to production is the safe choice: Secure cookies, real JWT secrets
+// required, and no development-only reset links. Local development is unchanged.
+const hostedRuntime = Boolean(
+  process.env.RENDER || process.env.VERCEL || process.env.DYNO || process.env.FLY_APP_NAME,
+);
+const defaultNodeEnv = hostedRuntime ? "production" : "development";
+const isProduction = (process.env.NODE_ENV || defaultNodeEnv) === "production";
 
 const schema = z.object({
-  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  NODE_ENV: z.enum(["development", "test", "production"]).default(defaultNodeEnv),
   // 0 asks the OS for a free port (useful in tests and containers).
   PORT: z.preprocess(
     (value) => (value === undefined || value === "" ? 4000 : value),
@@ -13,6 +20,12 @@ const schema = z.object({
   API_PREFIX: z.string().startsWith("/").default("/api"),
 
   MONGODB_URI: z.string().min(1).default("mongodb://127.0.0.1:27017/savora"),
+
+  // Operational escape hatches. They are read by the scripts that can change
+  // data, never by request handlers. Default is always the safe direction.
+  ALLOW_REMOTE_DB: z.string().optional().transform((value) => value === "true"),
+  ALLOW_PRODUCTION_DB_WRITE: z.string().optional().transform((value) => value === "true"),
+  ALLOW_PRODUCTION_DESTRUCTIVE: z.string().optional().transform((value) => value === "true"),
 
   CLIENT_ORIGINS: z
     .string()
@@ -108,7 +121,40 @@ if (isProduction && env.COOKIE_SECURE === false) {
   warnings.push("COOKIE_SECURE=false ignored in production; cookies will be Secure.");
 }
 
-if (isProduction && env.MONGODB_URI.includes("127.0.0.1")) {
+const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost", "::1"]);
+
+function databaseHost(uri) {
+  try {
+    return new URL(uri).hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  } catch {
+    return "";
+  }
+}
+
+const mongoHost = databaseHost(env.MONGODB_URI);
+const mongoIsLoopback = LOOPBACK_HOSTS.has(mongoHost);
+
+if (!mongoHost) {
+  throw new Error("MONGODB_URI is not a valid connection string.");
+}
+
+// A development or test process must never point at a remote (potentially
+// production) database by accident. This is the guard that keeps an AI tool or
+// a fresh clone from reading or writing live data with development defaults.
+if (!mongoIsLoopback && env.NODE_ENV !== "production" && !env.ALLOW_REMOTE_DB) {
+  throw new Error(
+    `MONGODB_URI points at ${mongoHost} while NODE_ENV=${env.NODE_ENV}. ` +
+      "Refusing to use a remote database outside production. Use a local database, or set ALLOW_REMOTE_DB=true deliberately.",
+  );
+}
+
+if (hostedRuntime && env.NODE_ENV === "development") {
+  warnings.push(
+    "A hosting platform was detected but NODE_ENV=development. Set NODE_ENV=production so security controls are active.",
+  );
+}
+
+if (isProduction && mongoIsLoopback) {
   warnings.push("MONGODB_URI points at localhost in production.");
 }
 

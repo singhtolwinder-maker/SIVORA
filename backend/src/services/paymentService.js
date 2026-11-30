@@ -145,7 +145,12 @@ export async function handleWebhook(rawBody, signature) {
   try {
     event = client().webhooks.constructEvent(rawBody, signature, config.STRIPE_WEBHOOK_SECRET);
   } catch (error) {
-    throw ApiError.badRequest(`Webhook signature verification failed: ${error.message}`);
+    // The client gets a fixed message. Stripe's error text can describe the
+    // endpoint configuration or the payload; only its type/code is logged.
+    console.warn(
+      `[stripe] webhook signature verification failed (${error?.type || error?.code || "invalid_signature"}).`,
+    );
+    throw ApiError.badRequest("Webhook signature verification failed.");
   }
 
   let ledger;

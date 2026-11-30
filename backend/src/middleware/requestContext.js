@@ -2,8 +2,13 @@ import crypto from "node:crypto";
 import config from "../config/env.js";
 import ApiError from "../utils/ApiError.js";
 
+const REQUEST_ID_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
+
 export function requestId(req, res, next) {
-  req.id = req.get("x-request-id")?.slice(0, 64) || crypto.randomUUID();
+  // Never reflect arbitrary header bytes into a response or a log line. A
+  // caller-supplied id is honoured only when it is a plain identifier.
+  const supplied = req.get("x-request-id");
+  req.id = supplied && REQUEST_ID_PATTERN.test(supplied) ? supplied : crypto.randomUUID();
   res.setHeader("x-request-id", req.id);
   next();
 }

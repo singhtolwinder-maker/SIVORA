@@ -196,6 +196,15 @@ describe("infrastructure", () => {
     assert.ok(response.headers["x-request-id"]);
   });
 
+  it("honours a plain request id and replaces an arbitrary one", async () => {
+    const supplied = await api.get("/api/menu").set("X-Request-Id", "req-123_abc");
+    assert.equal(supplied.headers["x-request-id"], "req-123_abc");
+
+    const rejected = await api.get("/api/menu").set("X-Request-Id", "bad id<script>");
+    assert.notEqual(rejected.headers["x-request-id"], "bad id<script>");
+    assert.match(rejected.headers["x-request-id"], /^[A-Za-z0-9._-]{1,64}$/);
+  });
+
   it("rejects malformed JSON", async () => {
     const response = await api
       .post("/api/auth/login")
@@ -232,6 +241,36 @@ describe("authentication", () => {
     assert.equal(response.status, 422);
     assert.equal(response.body.error.code, "VALIDATION_ERROR");
     assert.ok(response.body.error.details.some((detail) => detail.field === "password"));
+  });
+
+  it("rejects a password longer than bcrypt's 72-byte limit", async () => {
+    const longPassword = `A1a${"é".repeat(36)}`; // 3 + 72 = 75 bytes, 39 characters
+    const response = await api.post("/api/auth/register").send({
+      name: "Long Password",
+      email: "long-password@example.com",
+      password: longPassword,
+    });
+
+    assert.equal(response.status, 422);
+    assert.ok(response.body.error.details.some((detail) => detail.field === "password"));
+    assert.equal(await User.countDocuments({ email: "long-password@example.com" }), 0);
+  });
+
+  it("rejects unknown fields instead of silently accepting or stripping them", async () => {
+    const login = await api
+      .post("/api/auth/login")
+      .send({ email: "guest@savora.test", password: PASSWORD, role: "admin" });
+    assert.equal(login.status, 422);
+
+    const forgot = await api
+      .post("/api/auth/forgot-password")
+      .send({ email: "guest@savora.test", redirect: "https://evil.example" });
+    assert.equal(forgot.status, 422);
+
+    const intent = await guestAgent
+      .post("/api/payments/intents")
+      .send({ orderId: "665f00000000000000000000", amountCents: 1 });
+    assert.equal(intent.status, 422);
   });
 
   it("registers a customer, sets httpOnly cookies and never returns the hash", async () => {
@@ -419,6 +458,62 @@ describe("authorization", () => {
     assert.equal(response.status, 401);
   });
 
+  // Table-driven so a new admin route cannot ship without both gates.
+  const ADMIN_ONLY_ROUTES = [
+    ["get", "/api/admin/stats"],
+    ["get", "/api/admin/customers"],
+    ["patch", "/api/admin/customers/665f00000000000000000000", { isActive: false }],
+    ["get", "/api/admin/orders"],
+    ["patch", "/api/admin/orders/665f00000000000000000000/status", { status: "confirmed" }],
+    ["get", "/api/admin/reservations"],
+    ["patch", "/api/admin/reservations/665f00000000000000000000/status", { status: "confirmed" }],
+    ["get", "/api/admin/messages"],
+    ["patch", "/api/admin/messages/665f00000000000000000000", { status: "read" }],
+    ["patch", "/api/admin/menu/665f00000000000000000000", { price: 10 }],
+    ["post", "/api/menu", { name: "X", description: "A long enough description.", category: "Sides", price: 5, imageUrl: "/x.jpg" }],
+    ["patch", "/api/menu/665f00000000000000000000/availability", { isAvailable: false }],
+    ["patch", "/api/menu/665f00000000000000000000", { price: 10 }],
+    ["delete", "/api/menu/665f00000000000000000000"],
+    ["get", "/api/contact"],
+    ["get", "/api/contact/665f00000000000000000000"],
+    ["patch", "/api/contact/665f00000000000000000000", { status: "read" }],
+    ["delete", "/api/contact/665f00000000000000000000"],
+  ];
+
+  it("returns 401 for guests and 403 for customers on every admin endpoint", async () => {
+    for (const [method, path, body] of ADMIN_ONLY_ROUTES) {
+      const anonymous = api[method](path);
+      if (body) anonymous.send(body);
+      const anonymousResponse = await anonymous;
+      assert.equal(anonymousResponse.status, 401, `${method.toUpperCase()} ${path} must require a session`);
+
+      const customer = guestAgent[method](path);
+      if (body) customer.send(body);
+      const customerResponse = await customer;
+      assert.equal(customerResponse.status, 403, `${method.toUpperCase()} ${path} must reject a customer`);
+    }
+  });
+
+  it("does not let registration or a profile update assign a role", async () => {
+    const registration = await api.post("/api/auth/register").send({
+      name: "Role Escalator",
+      email: "escalator@example.com",
+      password: "Escalate!2026",
+      role: "admin",
+    });
+    assert.equal(registration.status, 422);
+    assert.equal(await User.countDocuments({ email: "escalator@example.com" }), 0);
+
+    const profile = await guestAgent
+      .patch("/api/users/me")
+      .send({ name: "Guest User", role: "admin" });
+    assert.equal(profile.status, 200);
+    assert.equal(profile.body.data.user.role, "customer");
+
+    const stored = await User.findOne({ email: "guest@savora.test" });
+    assert.equal(stored.role, "customer");
+  });
+
   it("returns dashboard metrics for administrators", async () => {
     const response = await adminAgent.get("/api/admin/stats");
     assert.equal(response.status, 200);
@@ -436,6 +531,26 @@ describe("menu", () => {
     assert.equal(response.body.data.length, 2);
     assert.equal(response.body.meta.total, 4);
     assert.equal(response.body.meta.totalPages, 2);
+  });
+
+  it("only accepts an http(s) image URL or a root-relative path", async () => {
+    const id = menu["dry-aged-ribeye"]._id;
+
+    for (const imageUrl of [
+      "javascript:alert(1)",
+      "data:image/svg+xml;base64,AAAA",
+      "//evil.example/x.jpg",
+      "https:\\\\evil.example\\x.jpg",
+    ]) {
+      const response = await adminAgent.patch(`/api/menu/${id}`).send({ imageUrl });
+      assert.equal(response.status, 422, `should reject ${imageUrl}`);
+    }
+
+    const accepted = await adminAgent
+      .patch(`/api/menu/${id}`)
+      .send({ imageUrl: "https://cdn.example.com/dish.jpg" });
+    assert.equal(accepted.status, 200);
+    assert.equal(accepted.body.data.imageUrl, "https://cdn.example.com/dish.jpg");
   });
 
   it("filters by category, price and availability", async () => {

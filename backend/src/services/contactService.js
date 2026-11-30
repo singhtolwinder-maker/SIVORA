@@ -3,6 +3,7 @@ import ContactMessage from "../models/ContactMessage.js";
 import ApiError from "../utils/ApiError.js";
 import { sha256 } from "../utils/ids.js";
 import { escapeRegex } from "../utils/pagination.js";
+import { sanitizeText } from "../utils/sanitizeText.js";
 
 export async function createMessage(payload, context = {}) {
   const message = await ContactMessage.create({
@@ -11,7 +12,7 @@ export async function createMessage(payload, context = {}) {
     phone: payload.phone || "",
     subject: payload.subject,
     message: payload.message,
-    userAgent: (context.userAgent || "").slice(0, 300),
+    userAgent: sanitizeText(context.userAgent || "", 300),
     ipHash: context.ip ? sha256(`${context.ip}:${config.IP_HASH_SALT}`) : undefined,
   });
 

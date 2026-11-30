@@ -9,15 +9,18 @@ export const registerSchema = z
     confirmPassword: z.string().optional(),
     phone,
   })
+  .strict()
   .refine((data) => !data.confirmPassword || data.confirmPassword === data.password, {
     path: ["confirmPassword"],
     message: "Passwords do not match.",
   });
 
-export const loginSchema = z.object({
-  email,
-  password: z.string().min(1, "Enter your password."),
-});
+export const loginSchema = z
+  .object({
+    email,
+    password: z.string().min(1, "Enter your password."),
+  })
+  .strict();
 
 export const updateProfileSchema = z
   .object({
@@ -41,6 +44,7 @@ export const changePasswordSchema = z
     newPassword: password,
     confirmPassword: z.string().optional(),
   })
+  .strict()
   .refine((data) => !data.confirmPassword || data.confirmPassword === data.newPassword, {
     path: ["confirmPassword"],
     message: "Passwords do not match.",
@@ -50,9 +54,11 @@ export const changePasswordSchema = z
     message: "Choose a password you have not used before.",
   });
 
-export const forgotPasswordSchema = z.object({ email });
+export const forgotPasswordSchema = z.object({ email }).strict();
 
-export const resetPasswordSchema = z.object({
-  token: z.string().min(20, "Reset token is invalid."),
-  password,
-});
+export const resetPasswordSchema = z
+  .object({
+    token: z.string().min(20, "Reset token is invalid."),
+    password,
+  })
+  .strict();

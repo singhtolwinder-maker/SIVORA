@@ -8,7 +8,7 @@ async function resolveUser(req) {
   if (!token) return null;
 
   const payload = verifyAccessToken(token);
-  const user = await User.findById(payload.sub).select("+passwordHash");
+  const user = await User.findById(payload.sub);
 
   if (!user) throw ApiError.unauthorized("This account no longer exists.", "ACCOUNT_NOT_FOUND");
   if (!user.isActive) throw ApiError.forbidden("This account has been deactivated.", "ACCOUNT_DISABLED");

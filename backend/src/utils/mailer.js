@@ -6,14 +6,15 @@ import config from "../config/env.js";
  * (Resend, SES, Postmark, SMTP) by replacing `deliver` — the call sites only
  * need a recipient, subject and text.
  */
-async function deliver({ to, subject, text }) {
+async function deliver({ to, subject }) {
   if (config.isProduction && !config.SMTP_URL) {
     // Never pretend an email was sent in production.
     throw new Error("No mail transport configured (set SMTP_URL and implement utils/mailer.js).");
   }
   if (config.isTest) return;
-  console.info(`[mail] to=${to} subject="${subject}"`);
-  if (!config.isProduction) console.info(text);
+  // Log the envelope only. The body can contain password-reset tokens, which
+  // must never reach a log sink, even in development or staging.
+  console.info(`[mail] to=${to} subject="${subject}" body=<redacted>`);
 }
 
 export async function sendPasswordResetEmail({ user, token }) {

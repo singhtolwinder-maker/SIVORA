@@ -13,6 +13,7 @@ import config from "../config/env.js";
 import { connectDatabase, disconnectDatabase } from "../config/db.js";
 import User from "../models/User.js";
 import { ROLES } from "../config/constants.js";
+import { assertSafeTarget } from "../utils/dbTarget.js";
 
 async function main() {
   const email = config.SEED_ADMIN_EMAIL.toLowerCase();
@@ -29,6 +30,9 @@ async function main() {
   if (config.isProduction && password.length < 12) {
     throw new Error("In production, SEED_ADMIN_PASSWORD must be at least 12 characters.");
   }
+
+  const target = assertSafeTarget(config.MONGODB_URI, { action: "admin:reset", writes: true });
+  console.info(`[admin:reset] target ${target.label}${target.production ? " (production)" : ""}.`);
 
   await connectDatabase();
   await User.init();

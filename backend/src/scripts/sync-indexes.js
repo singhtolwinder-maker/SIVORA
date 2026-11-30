@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
+import config from "../config/env.js";
 import { connectDatabase, disconnectDatabase } from "../config/db.js";
+import { assertSafeTarget } from "../utils/dbTarget.js";
 
 // Import every model so mongoose knows about them before syncing.
 import "../models/User.js";
@@ -13,6 +15,12 @@ import "../models/PaymentEvent.js";
 
 async function main() {
   try {
+    const target = assertSafeTarget(config.MONGODB_URI, {
+      action: "sync-indexes",
+      writes: true,
+      destructive: true,
+    });
+    console.info(`[indexes] target ${target.label}${target.production ? " (production)" : ""}.`);
     await connectDatabase();
     for (const model of Object.values(mongoose.models)) {
       const result = await model.syncIndexes();

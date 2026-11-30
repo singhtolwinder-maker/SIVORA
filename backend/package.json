@@ -13,6 +13,10 @@
     "start": "node src/server.js",
     "seed": "node src/scripts/seed.js",
     "admin:reset": "node src/scripts/reset-admin.js",
+    "db:backup": "node src/scripts/backup-db.js",
+    "db:restore": "node src/scripts/restore-db.js",
+    "db:verify": "node src/scripts/verify-restore.js",
+    "indexes:sync": "node src/scripts/sync-indexes.js",
     "test": "node --import ./tests/env.js --test --test-concurrency=1",
     "check": "node --check src/server.js"
   },

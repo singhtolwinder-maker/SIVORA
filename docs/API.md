@@ -140,8 +140,9 @@ Protected. `{ currentPassword, newPassword, confirmPassword? }`.
 
 ### `POST /api/auth/forgot-password`
 Public, rate-limited. `{ email }`. Always `200` with the same sentence.
-Outside production the body adds `data.devResetUrl` (mail is not wired — see
-`DEPLOYMENT.md` §6).
+`data.devResetUrl` is returned **only** when `NODE_ENV` is `development` or `test`
+(local development convenience). Staging and production never return a reset link;
+the token is delivered by email and never written to logs.
 
 ### `POST /api/auth/reset-password`
 Public, rate-limited. `{ token, password }` → `200`, cookies cleared, all sessions revoked.
@@ -371,12 +372,15 @@ Card payment is **not enabled**; without `STRIPE_SECRET_KEY` these routes fail c
 | --- | --- | --- | --- |
 | `GET` | `/api/payments/config` | public | `200 { enabled: false, provider: "stripe", currency: "usd" }` |
 | `POST` | `/api/payments/intents` | protected | `503 PAYMENTS_DISABLED` while unconfigured |
-| `POST` | `/api/payments/verify` | protected | `{ orderId, paymentIntentId }` |
+| `POST` | `/api/payments/verify` | protected | `{ orderId, paymentIntentId? }` |
 | `POST` | `/api/payments/confirm` | protected | alias of `/verify` |
+| `POST` | `/api/payments/webhook` | Stripe signature | raw body + `Stripe-Signature` header |
 
-`/api/payments/webhook` exists in `paymentService` but is not mounted on the router, so
-`POST /api/payments/webhook` currently returns `404 ROUTE_NOT_FOUND`. Wire it together
-with the Stripe keys.
+The webhook **is mounted** (`app.js`) before the JSON parser and verifies the
+signature with `stripe.webhooks.constructEvent` against `STRIPE_WEBHOOK_SECRET`.
+A missing or invalid signature returns `400` with a generic message; the payload
+is never trusted and Stripe's error text is never echoed. Events are idempotent
+per event id. No secret is ever returned by any payment endpoint.
 
 ---
 
