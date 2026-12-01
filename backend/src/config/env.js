@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { z } from "zod";
+import { describeMongoTarget, parseMongoUri } from "../utils/mongoUri.js";
 
 // A hosting platform sets one of these markers. When NODE_ENV is missing there,
 // defaulting to production is the safe choice: Secure cookies, real JWT secrets
@@ -123,27 +124,26 @@ if (isProduction && env.COOKIE_SECURE === false) {
 
 const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost", "::1"]);
 
-function databaseHost(uri) {
-  try {
-    return new URL(uri).hostname.toLowerCase().replace(/^\[|\]$/g, "");
-  } catch {
-    return "";
-  }
+const mongoTarget = parseMongoUri(env.MONGODB_URI);
+
+if (!mongoTarget.valid) {
+  throw new Error(
+    "MONGODB_URI is not a valid connection string. Expected mongodb:// or mongodb+srv:// " +
+      "followed by at least one host, for example mongodb+srv://user:password@cluster.example.net/savora.",
+  );
 }
 
-const mongoHost = databaseHost(env.MONGODB_URI);
-const mongoIsLoopback = LOOPBACK_HOSTS.has(mongoHost);
-
-if (!mongoHost) {
-  throw new Error("MONGODB_URI is not a valid connection string.");
-}
+// A replica set that lists any remote member is a remote database: every host
+// must be loopback before the target counts as local.
+const mongoIsLoopback = mongoTarget.hosts.every((entry) => LOOPBACK_HOSTS.has(entry.host));
+const mongoDescription = describeMongoTarget(mongoTarget);
 
 // A development or test process must never point at a remote (potentially
 // production) database by accident. This is the guard that keeps an AI tool or
 // a fresh clone from reading or writing live data with development defaults.
 if (!mongoIsLoopback && env.NODE_ENV !== "production" && !env.ALLOW_REMOTE_DB) {
   throw new Error(
-    `MONGODB_URI points at ${mongoHost} while NODE_ENV=${env.NODE_ENV}. ` +
+    `MONGODB_URI points at ${mongoDescription} while NODE_ENV=${env.NODE_ENV}. ` +
       "Refusing to use a remote database outside production. Use a local database, or set ALLOW_REMOTE_DB=true deliberately.",
   );
 }

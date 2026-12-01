@@ -1,4 +1,5 @@
 import config from "../config/env.js";
+import { parseMongoUri } from "./mongoUri.js";
 
 /**
  * Central guard for every script that can read or change database data.
@@ -21,20 +22,22 @@ import config from "../config/env.js";
 const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost", "::1"]);
 
 export function parseTarget(uri) {
-  try {
-    const url = new URL(uri);
-    const database = decodeURIComponent(url.pathname.replace(/^\//, "")) || "(default)";
-    return {
-      host: url.hostname.toLowerCase().replace(/^\[|\]$/g, ""),
-      port: url.port || "",
-      database,
-    };
-  } catch {
-    return { host: "", port: "", database: "(unknown)" };
-  }
+  const parsed = parseMongoUri(uri);
+  if (!parsed.valid) return { host: "", port: "", database: "(unknown)", hosts: [] };
+  return {
+    host: parsed.host,
+    port: parsed.port,
+    database: parsed.database,
+    hosts: parsed.hosts,
+  };
 }
 
 export function targetLabel(target) {
+  if (Array.isArray(target.hosts) && target.hosts.length > 0) {
+    return `${target.hosts
+      .map((entry) => (entry.port ? `${entry.host}:${entry.port}` : entry.host))
+      .join(",")}/${target.database}`;
+  }
   return `${target.host}${target.port ? `:${target.port}` : ""}/${target.database}`;
 }
 
@@ -60,7 +63,9 @@ export function assertSafeTarget(uri, options = {}) {
 
   const label = targetLabel(target);
   const isProduction = nodeEnv === "production";
-  const isLoopback = LOOPBACK_HOSTS.has(target.host);
+  // Every host must be loopback: a replica set with any remote member is remote.
+  const isLoopback =
+    target.hosts.length > 0 && target.hosts.every((entry) => LOOPBACK_HOSTS.has(entry.host));
 
   if (isLoopback) {
     return { ...target, label, production: isProduction };

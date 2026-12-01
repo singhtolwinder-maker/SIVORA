@@ -203,7 +203,13 @@ origin, and falls back to `index.html` for every other path so client-side route
 
 1. Create the database (Atlas M10 or larger for a live restaurant; M0 is only
    suitable for staging).
-2. Set every required variable in the hosting secret manager.
+2. Set every required variable in the hosting secret manager. The API refuses to
+   boot without these, and the failure appears in the deploy log:
+   `NODE_ENV=production`, `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET` (each 32+
+   characters and different from each other), `CLIENT_ORIGINS`, `APP_URL`, and
+   `MONGODB_URI`. Any standard MongoDB connection string is accepted, including a
+   replica set listing several hosts (`mongodb://h1:27017,h2:27017/savora`);
+   percent-encode `/`, `#`, `?` and `@` inside the password.
 3. Run `npm run seed` **once** with a strong `SEED_ADMIN_PASSWORD`; store that
    password in the client's password manager and delete it from the server env
    afterwards. The seed never uses the public development fallback in production.
