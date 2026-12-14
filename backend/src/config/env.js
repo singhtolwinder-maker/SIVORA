@@ -84,6 +84,15 @@ const schema = z.object({
     .string()
     .optional()
     .transform((value) => value === "true"),
+  // Envelope sender for reset and reservation mail. Must be an address the SMTP
+  // account is allowed to send as, or the provider rejects the message.
+  MAIL_FROM: z
+    .string()
+    .trim()
+    .default("SAVORA <no-reply@savora.com>")
+    .refine((value) => /.+@.+\..+/.test(value), {
+      message: "Use a real sender, for example SAVORA <no-reply@yourdomain.com>.",
+    }),
 
   STRIPE_SECRET_KEY: z.string().optional().default(""),
   STRIPE_WEBHOOK_SECRET: z.string().optional().default(""),

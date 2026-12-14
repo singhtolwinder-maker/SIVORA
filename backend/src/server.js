@@ -2,6 +2,7 @@ import config from "./config/env.js";
 import { connectDatabase, disconnectDatabase, isAuthenticationError } from "./config/db.js";
 import createApp from "./app.js";
 import MenuItem from "./models/MenuItem.js";
+import { registerSmtpTransport } from "./utils/smtpTransport.js";
 
 /**
  * Wait for MongoDB before listening. A missing database used to kill the
@@ -52,6 +53,18 @@ async function main() {
     console.warn(
       "[server] the menu collection is empty — run `npm run seed` to create the dishes and the administrator account.",
     );
+  }
+
+  // Register the real sender before the first request, so a reset request right
+  // after boot is not rejected for a missing adapter. The URL itself is never
+  // printed; host and port are enough to check the configuration.
+  const smtp = registerSmtpTransport();
+  if (smtp) {
+    console.info(
+      `[mail] SMTP transport ready host=${smtp.host} port=${smtp.port} tls=${smtp.secure ? "on" : "starttls"}`,
+    );
+  } else if (config.isProduction) {
+    console.warn("[mail] no SMTP transport: set SMTP_URL to enable password-reset email.");
   }
 
   const server = app.listen(config.PORT, () => {
