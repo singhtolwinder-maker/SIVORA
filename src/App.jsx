@@ -55,20 +55,57 @@ function ShopToast() {
   );
 }
 
+// The storefront is one page, so a link such as /reserve or /menu is served by
+// the same index.html. Without this map the browser shows the hero and the
+// visitor has to hunt for the section they asked for.
+const PATH_SECTIONS = {
+  menu: "menu",
+  story: "story",
+  chef: "chef",
+  gallery: "gallery",
+  reviews: "reviews",
+  experiences: "experiences",
+  reserve: "reserve",
+  reservations: "reserve",
+  contact: "contact",
+};
+
+/** Section id asked for by the address: the hash wins, then a known path. */
+function requestedSection() {
+  const hash = window.location.hash.replace(/^#/, "");
+  if (hash) return hash;
+  const [segment = ""] = window.location.pathname
+    .replace(/^\/+|\/+$/g, "")
+    .toLowerCase()
+    .split("/");
+  return PATH_SECTIONS[segment] || "";
+}
+
 function Storefront() {
   // Deep links mount after the browser's first scroll attempt, so re-apply once
   // fonts and images have settled the layout.
   useEffect(() => {
-    if (!window.location.hash) return;
-    const target = document.querySelector(window.location.hash);
+    const section = requestedSection();
+    if (!section) return;
+    const target = document.getElementById(section);
     if (!target) return;
+
     const jump = () => target.scrollIntoView({ block: "start", behavior: "auto" });
     const frame = requestAnimationFrame(jump);
-    const timer = setTimeout(jump, 700);
+    // The preloader holds the page still while it fades out, which cancels an
+    // early jump. Repeat it until the section can stay in view.
+    const timers = [200, 700, 1400, 2200].map((delay) => setTimeout(jump, delay));
     window.addEventListener("load", jump);
+
+    // Keep the address and the view in agreement, so a copied link reopens the
+    // same section.
+    if (window.location.hash.replace(/^#/, "") !== section) {
+      window.history.replaceState(null, "", `${window.location.pathname}#${section}`);
+    }
+
     return () => {
       cancelAnimationFrame(frame);
-      clearTimeout(timer);
+      timers.forEach(clearTimeout);
       window.removeEventListener("load", jump);
     };
   }, []);
