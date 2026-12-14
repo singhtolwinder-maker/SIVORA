@@ -3,7 +3,7 @@ import User from "../models/User.js";
 import ApiError from "../utils/ApiError.js";
 import { randomToken, sha256 } from "../utils/ids.js";
 import { signAccessToken, signRefreshToken, verifyRefreshToken } from "../utils/tokens.js";
-import { sendPasswordResetEmail } from "../utils/mailer.js";
+import { safeMailReason, sendPasswordResetEmail } from "../utils/mailer.js";
 
 const MAX_SESSIONS_PER_USER = 5;
 const RESET_TTL_MS = 30 * 60 * 1000;
@@ -118,7 +118,11 @@ export async function requestPasswordReset(email) {
     const url = await sendPasswordResetEmail({ user, token });
     return { delivered: true, devUrl: url };
   } catch (error) {
-    console.warn(`[auth] reset email failed: ${error.message}`);
+    // Delivery truly failed: say so in the log so it is never mistaken for a
+    // sent mail. The recipient, the token and credential-bearing transport
+    // text stay out of the log; the public reply stays generic so the endpoint
+    // cannot be used to discover which addresses have an account.
+    console.warn(`[auth] password reset email not delivered: ${safeMailReason(error)}`);
     return { delivered: false };
   }
 }

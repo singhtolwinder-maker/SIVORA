@@ -425,6 +425,20 @@ describe("authentication", () => {
     assert.equal(newLogin.status, 200);
   });
 
+  // Public reset requests must not reveal whether an address has an account,
+  // even when the mail itself cannot be delivered.
+  it("answers forgot-password the same way for a known and an unknown address", async () => {
+    const known = await api.post("/api/auth/forgot-password").send({ email: "guest@savora.test" });
+    const unknown = await api.post("/api/auth/forgot-password").send({ email: "nobody@savora.test" });
+
+    assert.equal(known.status, 200);
+    assert.equal(unknown.status, 200);
+    assert.equal(known.body.message, unknown.body.message);
+    // The unknown address gets no usable token; development may still answer
+    // with `{ devResetUrl: null }` so the shape stays stable.
+    assert.equal(unknown.body.data?.devResetUrl ?? null, null);
+  });
+
   it("logs out and clears cookies", async () => {
     const agent = request.agent(app);
     await login(agent, "other@savora.test");

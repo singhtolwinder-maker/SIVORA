@@ -67,6 +67,24 @@ const schema = z.object({
 
   APP_URL: z.string().default("http://localhost:5173"),
 
+  // Outbound email. Optional by default: the mailer logs the envelope in
+  // development and refuses to claim delivery in production. The URL is
+  // validated, never printed. Set EMAIL_DELIVERY_REQUIRED=true once a delivery
+  // adapter is registered and password-reset mail must be working, and a
+  // missing SMTP_URL then stops the boot instead of silently dropping mail.
+  SMTP_URL: z
+    .string()
+    .trim()
+    .optional()
+    .transform((value) => value || undefined)
+    .refine((value) => value === undefined || /^smtps?:\/\/\S+$/i.test(value), {
+      message: "Use smtp:// or smtps:// with host and port, for example smtps://user:password@smtp.example.com:465",
+    }),
+  EMAIL_DELIVERY_REQUIRED: z
+    .string()
+    .optional()
+    .transform((value) => value === "true"),
+
   STRIPE_SECRET_KEY: z.string().optional().default(""),
   STRIPE_WEBHOOK_SECRET: z.string().optional().default(""),
 
@@ -116,6 +134,19 @@ if (env.JWT_ACCESS_SECRET.length < 32 || env.JWT_REFRESH_SECRET.length < 32) {
 if (env.JWT_ACCESS_SECRET === env.JWT_REFRESH_SECRET) {
   if (isProduction) throw new Error("JWT access and refresh secrets must differ.");
   warnings.push("JWT access and refresh secrets are identical.");
+}
+
+if (isProduction && env.EMAIL_DELIVERY_REQUIRED && !env.SMTP_URL) {
+  throw new Error(
+    "SMTP_URL is required in production because EMAIL_DELIVERY_REQUIRED=true. " +
+      "Set an smtp:// or smtps:// URL, or remove the flag to keep reset mail disabled.",
+  );
+}
+
+if (isProduction && !env.SMTP_URL) {
+  warnings.push(
+    "SMTP_URL is not set; password-reset email cannot be delivered in production (reset requests answer generically).",
+  );
 }
 
 if (isProduction && env.COOKIE_SECURE === false) {

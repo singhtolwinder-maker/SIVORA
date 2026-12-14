@@ -210,6 +210,12 @@ origin, and falls back to `index.html` for every other path so client-side route
    `MONGODB_URI`. Any standard MongoDB connection string is accepted, including a
    replica set listing several hosts (`mongodb://h1:27017,h2:27017/savora`);
    percent-encode `/`, `#`, `?` and `@` inside the password.
+   Password-reset email needs `SMTP_URL` in the form
+   `smtps://user:password@host:port`, and a transport adapter registered in
+   `backend/src/utils/mailer.js`. Without both, reset mail cannot be delivered:
+   the server logs one warning at boot and the endpoint still answers generically.
+   Set `EMAIL_DELIVERY_REQUIRED=true` once delivery works, so a missing
+   `SMTP_URL` stops the boot instead of failing quietly.
 3. Run `npm run seed` **once** with a strong `SEED_ADMIN_PASSWORD`; store that
    password in the client's password manager and delete it from the server env
    afterwards. The seed never uses the public development fallback in production.
